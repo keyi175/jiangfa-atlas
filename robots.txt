@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keyi175.github.io/jiangfa-atlas/sitemap.xml
