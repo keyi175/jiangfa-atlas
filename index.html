@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>降罚 · 玛门观测站</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" href="assets/worldmap.jpg" as="image" type="image/jpeg" fetchpriority="high">
+<meta name="description" content="降罚 · 玛门观测站：十七个区域、五个年代的抑雨分布与地理档案。">
+<style>
+  :root{
+    --bg:#080d0f; --bg2:#0d1518; --panel:#0b1417; --rail:#0a1215;
+    --line:#1b2b30; --line2:#294046;
+    --ink:#e9e3d7; --ink2:#bcc7c6; --dim:#7b9297; --dim2:#627a80;
+    --accent:#9ec3b0; --ember:#c0563a; --brass:#c9a06a; --steel:#7ea6bd; --violet:#a58fbf;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    --mono:"JetBrains Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:
+      radial-gradient(900px 540px at 18% -10%, #14252a 0%, transparent 58%),
+      radial-gradient(760px 460px at 98% 110%, #191f16 0%, transparent 60%),
+      linear-gradient(180deg,#0a1113 0%, var(--bg) 60%, #070c0e 100%);
+    color:var(--ink);font-family:var(--sans);display:flex;flex-direction:column;
+    overflow:hidden;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:20;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay;
+  }
+  ::selection{background:rgba(158,195,176,.22);color:#fff}
+  button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  button:focus-visible, input:focus-visible, .item:focus-visible, .chip:focus-visible, .layer:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px;
+  }
+
+  header{
+    display:flex;align-items:center;gap:18px;height:58px;flex:none;
+    padding:0 22px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,.024), transparent);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ember);
+    box-shadow:0 0 0 0 rgba(192,86,58,.6);animation:pulse 3.4s infinite;flex:none}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(192,86,58,.5)}
+    70%{box-shadow:0 0 0 9px rgba(192,86,58,0)}
+    100%{box-shadow:0 0 0 0 rgba(192,86,58,0)}
+  }
+  .brand{
+    width:38px;height:38px;flex:none;object-fit:cover;object-position:center 44%;
+    border-radius:8px;border:1px solid rgba(120,148,152,.35);
+    filter:saturate(.75) contrast(1.06) brightness(.96);
+    box-shadow:0 0 0 1px rgba(0,0,0,.55), 0 2px 10px rgba(0,0,0,.55), inset 0 0 12px rgba(0,0,0,.35);
+    transition:filter .32s ease, box-shadow .32s ease, transform .32s ease;
+    cursor:pointer;
+
+  }
+  .brand:hover{
+    filter:saturate(1.05) contrast(1.12) brightness(1.1)
+           drop-shadow(0 0 9px rgba(158,195,176,.55)) drop-shadow(0 0 2px rgba(158,195,176,.7));
+    box-shadow:0 0 0 1px rgba(158,195,176,.5), 0 0 18px rgba(158,195,176,.3), inset 0 0 12px rgba(0,0,0,.3);
+    transform:translateY(-1px);
+  }
+  @media (max-width:900px){ .brand{width:30px;height:30px} }
+  h1{font-family:var(--serif);font-size:18px;letter-spacing:.44em;margin:0;font-weight:600}
+  .tagline{font-size:10px;letter-spacing:.22em;color:var(--dim);border-left:1px solid var(--line2);padding-left:14px}
+  nav{margin-left:auto;display:flex;gap:2px}
+  nav button{
+    font-size:11.5px;letter-spacing:.2em;color:var(--dim);padding:7px 14px;
+    border:1px solid transparent;transition:.2s;
+  }
+  nav button:hover{color:var(--ink2)}
+  nav button.on{color:var(--accent);border-color:var(--line2);background:rgba(158,195,176,.05)}
+
+  main{flex:1;display:flex;min-height:0}
+
+  /* ---------- 左栏索引 ---------- */
+  #rail{
+    width:268px;flex:none;border-right:1px solid var(--line);
+    background:linear-gradient(180deg,#0c1518,var(--rail));
+    display:flex;flex-direction:column;min-height:0;
+  }
+  .rail-hd{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .rail-hd .t{font-size:9.5px;letter-spacing:.3em;color:var(--dim);margin-bottom:8px}
+  .searchwrap{position:relative}
+  #search{
+    width:100%;background:#0a1114;border:1px solid var(--line2);color:var(--ink);
+    font-size:12px;padding:7px 28px 7px 10px;font-family:inherit;outline:none;transition:.2s;
+  }
+  #search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(158,195,176,.08)}
+  #search::placeholder{color:var(--dim2)}
+  .searchclear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:22px;height:22px;
+    color:var(--dim);font-size:15px;line-height:1;border-radius:2px}
+  .searchclear:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .searchmeta{font-size:9.5px;letter-spacing:.08em;color:var(--dim2);margin-top:6px;min-height:14px}
+  .chips{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+  .chiprow{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .cl{font-size:9px;letter-spacing:.16em;color:var(--dim2);width:30px;flex:none}
+  .chip{
+    font-size:10px;letter-spacing:.12em;color:var(--dim);padding:3px 9px;
+    border:1px solid var(--line2);transition:.2s;
+  }
+  .chip:hover{color:var(--ink2)}
+  .chip.on{color:#0a1114;background:var(--accent);border-color:var(--accent);font-weight:600}
+  #list{flex:1;overflow-y:auto;padding:8px 0 24px}
+  #list::-webkit-scrollbar,aside::-webkit-scrollbar{width:8px}
+  #list::-webkit-scrollbar-thumb,aside::-webkit-scrollbar-thumb{background:#22363c;border-radius:8px}
+  .grp{font-size:9px;letter-spacing:.3em;color:var(--dim2);padding:12px 16px 6px}
+  .item{
+    display:flex;align-items:center;gap:9px;padding:7px 16px;
+    font-size:12.5px;color:var(--ink2);width:100%;text-align:left;
+    border-left:2px solid transparent;transition:.15s;
+  }
+  .item:hover{background:rgba(255,255,255,.035);color:var(--ink)}
+  .item.on{background:rgba(158,195,176,.09);border-left-color:var(--accent);color:#fff}
+  .item .dot2{width:6px;height:6px;border-radius:50%;flex:none;opacity:.85}
+  .item .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item .kd{font-size:9px;color:var(--dim2);letter-spacing:.1em}
+  .none{padding:18px 16px;font-size:11.5px;color:var(--dim2);line-height:1.9}
+
+  /* ---------- 地图 ---------- */
+  #stage{flex:1;position:relative;min-width:0;overflow:hidden}
+  #stage::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+    background:radial-gradient(circle at 50% 46%, transparent 50%, rgba(4,8,10,.7) 100%);
+  }
+  #map{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  #map.dragging{cursor:grabbing}
+  #cam{transition:transform .12s linear}
+  #map.dragging #cam{transition:none}
+
+  .mapui{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:6px;z-index:4}
+  .mapui button{
+    width:32px;height:32px;border:1px solid var(--line2);background:rgba(10,17,20,.82);
+    color:var(--ink2);font-size:15px;line-height:1;backdrop-filter:blur(6px);transition:.15s;
+  }
+  .mapui button:hover{border-color:var(--accent);color:#fff}
+  .tip{
+    position:absolute;pointer-events:none;z-index:5;display:flex;align-items:center;gap:9px;
+    padding:7px 11px;font-size:11px;background:rgba(8,14,16,.96);
+    border:1px solid var(--line2);color:var(--ink2);letter-spacing:.1em;
+    box-shadow:0 10px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+    opacity:0;transform:translate(-50%,-152%);transition:opacity .12s, left .08s ease-out, top .08s ease-out;
+    max-width:min(320px,80vw);white-space:nowrap;
+  }
+  .tip.on{opacity:1}
+  .tip .tipf{
+    width:26px;height:16px;flex:none;border:1px solid var(--line2);display:block;
+    box-shadow:0 1px 0 rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  .tip .tipf svg{width:100%;height:100%;display:block}
+  .tip .tipn{font-family:var(--serif);font-size:12.5px;color:var(--ink);letter-spacing:.08em}
+  .tip .tipk{font-size:9px;letter-spacing:.16em;color:var(--dim);border-left:1px solid var(--line2);padding-left:8px}
+
+  /* ---------- 右栏档案 ---------- */
+  aside{
+    width:432px;flex:none;border-left:1px solid var(--line);
+    background:linear-gradient(180deg,#0e181b,var(--panel));
+    display:flex;flex-direction:column;min-height:0;
+  }
+  .piece{flex:1;overflow-y:auto;padding:24px 28px 40px}
+  .kind{
+    display:inline-block;font-size:9px;letter-spacing:.28em;color:var(--accent);
+    border:1px solid rgba(158,195,176,.32);padding:2px 8px;margin-bottom:9px;
+  }
+  aside h2{font-family:var(--serif);margin:0 0 8px;font-size:25px;letter-spacing:.07em;font-weight:600;line-height:1.28}
+  .flag{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.1em;color:var(--dim);margin:0 0 14px}
+  .flagbox{width:30px;height:19px;border:1px solid var(--line2);display:block;
+    box-shadow:0 1px 0 rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.03)}
+  .flagbox svg{width:100%;height:100%;display:block}
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:14px 0 16px}
+  .tabs button{
+    font-size:10.5px;letter-spacing:.18em;color:var(--dim);padding:8px 12px 9px;
+    border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s;
+  }
+  .tabs button:hover{color:var(--ink2)}
+  .tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+  .one{color:var(--ink2);font-size:13px;line-height:1.95;margin:0 0 15px;
+       padding-left:12px;border-left:1px solid var(--line2)}
+  .sec{margin:0 0 14px}
+  .sec b,.payer b,.doubt b{
+    display:block;font-size:9.5px;letter-spacing:.3em;color:var(--dim);margin-bottom:5px;font-weight:600;
+  }
+  .sec p{margin:0;font-size:12.6px;line-height:1.95;color:var(--ink2)}
+  .sec + .sec{border-top:1px solid rgba(41,64,70,.4);padding-top:12px}
+  .payer{margin:16px 0 8px;padding:13px 15px;border-left:2px solid var(--ember);
+    background:linear-gradient(90deg, rgba(192,86,58,.11), rgba(192,86,58,.02))}
+  .payer b{color:var(--ember)}
+  .payer p{margin:0;font-size:12.8px;line-height:1.95;color:#e2d6c8}
+  .doubt{margin-top:20px;padding:13px 15px;border-left:2px solid var(--brass);
+    background:linear-gradient(90deg, rgba(201,160,106,.09), rgba(201,160,106,.01))}
+  .doubt b{color:var(--brass)}
+  .doubt p{margin:0;font-size:12px;line-height:1.92;color:#b8ab99;font-style:italic}
+  .empty{padding:40px 6px;color:var(--dim);font-size:12.5px;line-height:2.1}
+  .empty b{color:var(--ink2);font-weight:600}
+  .hint{font-size:10px;letter-spacing:.16em;color:var(--dim2);margin-top:26px;line-height:2}
+
+  /* ---------- 底栏 ---------- */
+  footer{
+    display:flex;align-items:center;gap:16px;min-height:58px;flex:none;padding:6px 22px;
+    border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);
+    background:linear-gradient(0deg, rgba(255,255,255,.02), transparent);
+  }
+  .yearslider{display:flex;flex-direction:column;gap:2px;width:230px;flex:none}
+  .yearmarks{display:flex;justify-content:space-between;gap:2px}
+  .yearmark{font-size:8px;letter-spacing:.04em;color:var(--dim2);padding:0;line-height:1.2}
+  .yearmark:hover{color:var(--ink2)}
+  .yearmark.on{color:var(--accent)}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:230px;height:18px;background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{
+    height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--accent),#6d8f86 42%,var(--brass) 70%,var(--ember));
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:12px;height:12px;background:#091012;
+    border:1.5px solid var(--accent);
+    border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin-top:-6px;
+    box-shadow:0 0 0 3px rgba(158,195,176,.12), 0 0 8px rgba(158,195,176,.35);
+  }
+  input[type=range]:focus{outline:none}
+  input[type=range]:focus::-webkit-slider-thumb{box-shadow:0 0 0 5px rgba(158,195,176,.22)}
+  .year{color:var(--ink);letter-spacing:.1em;font-family:var(--serif);font-size:12.5px;min-width:206px}
+  .hintbar{font-size:10px;letter-spacing:.16em;color:var(--dim2)}
+  .legend{display:flex;gap:14px;margin-left:auto;font-size:10px;letter-spacing:.08em}
+  .legend span{display:inline-flex;align-items:center;gap:5px;opacity:.5;transition:opacity .28s ease}
+  .legend svg{display:block;transform-box:fill-box;transform-origin:center bottom;transition:transform .3s cubic-bezier(.2,.8,.3,1.2),filter .3s}
+  .legend span.on{opacity:1}
+  .legend span.on svg{transform:scale(1.55);filter:drop-shadow(0 0 8px rgba(190,225,235,.6)) drop-shadow(0 0 2px rgba(230,245,250,.8))}
+  .legend span:hover svg{opacity:1}
+
+  /* ---------- 弹窗 ---------- */
+  .modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+    background:rgba(4,8,9,.72);backdrop-filter:blur(3px)}
+  .modal.on{display:flex}
+  .sheet{
+    width:min(760px,86vw);max-height:78vh;overflow-y:auto;
+    background:linear-gradient(180deg,#0d1719,#0a1214);border:1px solid var(--line2);
+    padding:34px 40px 38px;box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .sheet h3{font-family:var(--serif);font-size:19px;letter-spacing:.28em;margin:0 0 6px;font-weight:600}
+  .sheet .en{font-size:9px;letter-spacing:.4em;color:var(--dim2);margin-bottom:22px}
+  .sheet p{font-size:12.5px;line-height:2.05;color:var(--ink2);margin:0 0 13px}
+  .sheet b{color:var(--accent);font-weight:600}
+  .sheet .close{margin-top:10px;font-size:11px;letter-spacing:.2em;color:var(--dim);
+    border:1px solid var(--line2);padding:7px 16px}
+
+
+  /* ---------- 氛围层 ---------- */
+  body::after{
+    content:"";position:fixed;inset:-25% -10%;pointer-events:none;z-index:19;
+    background:
+      repeating-linear-gradient(101deg, rgba(190,220,225,.085) 0 1px, transparent 1px 11px),
+      repeating-linear-gradient(96deg,  rgba(158,195,176,.050) 0 1px, transparent 1px 23px);
+    opacity:calc(.12 + var(--rain, .5) * .30);
+    animation:rainfall 1.9s linear infinite;
+    transition:opacity .6s ease;
+    will-change:transform;
+  }
+  @keyframes rainfall{ from{transform:translateY(-6%)} to{transform:translateY(6%)} }
+  header{box-shadow:inset 0 1px 0 rgba(158,195,176,.10)}
+  footer{box-shadow:inset 0 1px 0 rgba(158,195,176,.06)}
+  .year{font-variant-numeric:tabular-nums}
+  .item{transition:background .18s ease, color .18s ease, padding-left .18s ease}
+  .item:hover{padding-left:19px}
+  .item.on{box-shadow:inset 2px 0 0 var(--accent), 0 0 16px rgba(158,195,176,.05)}
+  .brand:active{transform:scale(.97)}
+  @keyframes pagein{from{opacity:0}to{opacity:1}}
+  body{animation:pagein .45s ease both}
+
+  /* ---------- 地图制图层 ---------- */
+  .accentbar{width:24px;height:2px;border-radius:2px;margin:6px 0 10px;opacity:.92}
+
+  #stage::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+    background-image:radial-gradient(rgba(255,255,255,.055) .6px, transparent .7px);
+    background-size:3px 3px;opacity:.42;mix-blend-mode:overlay;
+  }
+  .mapbtn{
+    display:inline-block;margin:2px 0 12px;font-size:10px;letter-spacing:.18em;
+    color:var(--accent);border:1px solid rgba(158,195,176,.35);padding:6px 12px;
+    background:rgba(158,195,176,.05);transition:.18s;
+  }
+  .mapbtn:hover{background:rgba(158,195,176,.14);border-color:var(--accent);color:#fff}
+  .sheet.wide{width:min(940px,92vw)}
+  .ctrygrid{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+  .ctrymap{
+    background:radial-gradient(circle at 50% 45%, #0d2025, #060d0f 75%);
+    border:1px solid var(--line2);padding:10px;position:relative;
+  }
+  .ctrymap svg{width:100%;height:auto;display:block}
+  .ctrycap{position:absolute;left:14px;bottom:10px;font-size:9.5px;letter-spacing:.18em;color:var(--dim);pointer-events:none}
+  .ctrymeta .flag{flex-wrap:wrap;margin-bottom:12px}
+  .ctrymeta .one{margin-bottom:18px}
+  .ctryfl{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.1em;color:var(--dim);margin-bottom:14px}
+  .ctryfl .flagbox{width:38px;height:24px}
+  .ctryhint{font-size:10.5px;line-height:1.9;color:var(--dim2);margin:12px 0 0}
+  .seclabel{font-size:9px;letter-spacing:.28em;color:var(--dim);margin:14px 0 8px}
+  .rainbars{display:flex;gap:6px;align-items:flex-end;height:86px}
+  .rainbar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+  .rainbar i{display:block;width:100%;border:1px solid rgba(255,255,255,.16);border-radius:1px}
+  .rainbar span{font-size:8px;color:var(--dim2);letter-spacing:.04em}
+  @media (max-width:700px){ .ctrygrid{grid-template-columns:1fr} }
+
+  /* ---------- 交互增强 ---------- */
+  .yearslider input[type=range]{width:100%}
+  .item mark{background:rgba(158,195,176,.24);color:#fff;border-radius:1px}
+  .layers{position:absolute;right:56px;bottom:14px;z-index:5;width:190px;padding:8px;
+    display:grid;grid-template-columns:1fr 1fr;gap:5px;background:rgba(8,14,16,.96);
+    border:1px solid var(--line2);backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+  .layers[hidden]{display:none}
+  .layer{font-size:10px;letter-spacing:.1em;color:var(--dim);border:1px solid var(--line2);
+    padding:5px 6px;text-align:left;transition:.15s}
+  .layer:hover{color:var(--ink2)}
+  .layer[aria-pressed="true"]{color:#0a1114;background:var(--accent);border-color:var(--accent);font-weight:600}
+  .toast{position:fixed;left:50%;bottom:82px;transform:translate(-50%,8px);z-index:60;pointer-events:none;
+    background:rgba(8,14,16,.96);border:1px solid var(--line2);color:var(--ink2);
+    font-size:11px;letter-spacing:.12em;padding:9px 15px;opacity:0;transition:opacity .2s,transform .2s}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .print-only{display:none}
+  #stage.paused *, body.paused *{animation-play-state:paused!important}
+  body.paused::after{animation-play-state:paused!important}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  @media print{
+    body{overflow:visible!important;display:block!important;background:#fff!important;color:#111!important}
+    body::before,body::after,#stage::before,#stage::after{display:none!important}
+    header,footer,#rail,aside,.mapui,.layers,.tip,#modal,#toast{display:none!important}
+    main{display:block!important}
+    #stage{width:100%!important;height:auto!important;min-height:0!important}
+    #map{width:100%!important;height:auto!important}
+    .print-only{display:block!important}
+    .print-head{font-family:var(--serif);font-size:18px;letter-spacing:.3em;padding:12px 0 4px;color:#111}
+  }
+
+  @media (max-width: 1120px){
+    #rail{width:210px}
+    aside{width:360px}
+  }
+  @media (max-width: 900px){
+    main{flex-direction:column}
+    #rail{width:auto;height:34vh;border-right:none;border-bottom:1px solid var(--line)}
+    aside{width:auto;border-left:none;border-top:1px solid var(--line);max-height:44vh}
+    #stage{min-height:38vh}
+    footer{flex-wrap:wrap;height:auto;padding:10px 16px;gap:8px}
+    .legend{margin-left:0}
+    .tagline{display:none}
+    .layers{right:52px;width:170px}
+    .yearslider{width:190px}
+  }
+  /* ---------- 静态底图模式 ---------- */
+  #stage::before,#stage::after{display:none}
+  .mapimg{pointer-events:none}
+  .hotspot{fill:transparent;stroke:transparent;pointer-events:all;cursor:pointer}
+  .hotspot:focus-visible{outline:none;stroke:var(--accent);stroke-width:3;fill:rgba(158,195,176,.08)}
+
+  /* ---------- ARK 风格界面重制 ---------- */
+  :root{
+    --bg:#0a0a0b; --bg2:#121214; --panel:#0e0f10; --rail:#0b0c0d;
+    --line:#25272a; --line2:#3a3d41;
+    --ink:#f2f2ef; --ink2:#c8cacb; --dim:#8b8f92; --dim2:#63676b;
+    --accent:#f2c200; --ember:#e3523f; --brass:#f2c200; --steel:#9aa7b0; --violet:#b498d0;
+    --serif:"Bahnschrift","DIN Alternate","Arial Narrow","Noto Sans SC","Microsoft YaHei",sans-serif;
+    --sans:"Bahnschrift","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    --mono:"Cascadia Mono","JetBrains Mono",Consolas,monospace;
+  }
+  body{
+    background:
+      radial-gradient(1100px 640px at 86% -12%, rgba(242,194,0,.07), transparent 60%),
+      radial-gradient(800px 500px at 10% 112%, rgba(154,167,176,.055), transparent 62%),
+      linear-gradient(180deg,#0d0d0e 0%,#080809 62%,#060607 100%);
+  }
+  body::before{
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px);
+  }
+  body::after{
+    background:
+      repeating-linear-gradient(101deg, rgba(235,235,225,.075) 0 1px, transparent 1px 13px),
+      repeating-linear-gradient(96deg, rgba(242,194,0,.045) 0 1px, transparent 1px 29px);
+  }
+  ::selection{background:rgba(242,194,0,.28);color:#fff}
+  header{
+    position:relative;height:64px;padding:0 24px;gap:16px;
+    border-bottom:1px solid var(--line2);
+    background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(0,0,0,.22));
+  }
+  header::before{
+    content:"";position:absolute;left:0;bottom:-1px;width:170px;height:2px;
+    background:var(--accent);
+  }
+  header::after{
+    content:"PRIME // FIELD TERMINAL";
+    position:absolute;right:24px;bottom:-16px;font:8.5px var(--mono);
+    color:var(--dim2);letter-spacing:.15em;pointer-events:none;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:0;background:var(--accent);
+    box-shadow:0 0 0 1px #0b0b0c,0 0 12px rgba(242,194,0,.55);
+    animation:blink 2.6s steps(1) infinite;
+  }
+  @keyframes blink{0%,88%{opacity:1}89%,100%{opacity:.25}}
+  .brand{
+    width:42px;height:42px;border-radius:0;
+    border:1px solid var(--line2);
+    filter:grayscale(.35) contrast(1.06) brightness(.96);
+    box-shadow:4px 4px 0 rgba(0,0,0,.42);
+  }
+  .brand:hover{
+    filter:contrast(1.12) brightness(1.08) saturate(1.05);
+    box-shadow:4px 4px 0 rgba(0,0,0,.42),0 0 16px rgba(242,194,0,.28);
+    border-color:var(--accent);transform:translateY(-1px);
+  }
+  h1{
+    font-family:var(--serif);font-size:22px;letter-spacing:.2em;font-weight:900;
+    text-shadow:0 1px 0 rgba(0,0,0,.7);
+  }
+  .tagline{
+    font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--dim);
+    border-left:2px solid var(--accent);padding-left:12px;
+  }
+  nav{counter-reset:navtab;gap:4px}
+  nav button{
+    position:relative;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+    padding:10px 16px;border:1px solid transparent;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);
+  }
+  nav button::before{
+    counter-increment:navtab;
+    content:"0" counter(navtab) " / ";color:var(--dim2);
+  }
+  nav button:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+  nav button.on{
+    color:#0a0a0a;background:var(--accent);border-color:var(--accent);font-weight:700;
+  }
+  nav button.on::before{color:#0a0a0a}
+
+  #rail{
+    background-color:#0b0c0d;
+    background-image:
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+    background-size:24px 24px;
+    border-right:1px solid var(--line2);
+  }
+  .rail-hd{position:relative;padding:18px 16px 14px;border-bottom:1px solid var(--line)}
+  .rail-hd::after{
+    content:"";position:absolute;left:16px;bottom:-1px;width:46px;height:2px;background:var(--accent);
+  }
+  .rail-hd .t{
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--accent);
+    margin-bottom:12px;
+  }
+  #search{
+    background:#090a0a;border:1px solid var(--line2);border-left:2px solid var(--accent);
+    border-radius:0;padding:9px 30px 9px 11px;font-size:12px;
+  }
+  #search:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 1px rgba(242,194,0,.35),0 0 18px rgba(242,194,0,.1);
+  }
+  .searchclear{font-family:var(--mono)}
+  .searchmeta,.cl{font-family:var(--mono);letter-spacing:.05em;color:var(--dim2)}
+  .chip{
+    font-family:var(--mono);font-size:9px;letter-spacing:.04em;border-radius:0;
+    padding:4px 8px;border:1px solid var(--line2);background:rgba(0,0,0,.15);
+  }
+  .chip:hover{color:var(--ink);border-color:var(--dim)}
+  .chip.on{background:var(--accent);color:#0a0a0a;border-color:var(--accent);font-weight:700}
+  #list{counter-reset:regionitem}
+  .grp{
+    display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9px;
+    letter-spacing:.12em;color:var(--dim2);padding:14px 16px 7px;
+  }
+  .grp::after{content:"";flex:1;height:1px;background:var(--line)}
+  .item{
+    counter-increment:regionitem;position:relative;padding:9px 16px;gap:8px;
+    border-left:2px solid transparent;
+  }
+  .item::before{
+    content:counter(regionitem, decimal-leading-zero);
+    font-family:var(--mono);font-size:9px;color:var(--dim2);width:18px;flex:none;
+  }
+  .item .dot2{width:4px;height:4px;border-radius:0;opacity:.8}
+  .item:hover{background:rgba(255,255,255,.045);padding-left:19px}
+  .item.on{
+    background:linear-gradient(90deg, rgba(242,194,0,.18), transparent 76%);
+    border-left-color:var(--accent);box-shadow:none;color:#fff;
+  }
+  .item.on::before{color:var(--accent)}
+  .item.on .kd{color:var(--accent)}
+  .item mark{background:rgba(242,194,0,.32);color:#fff}
+  #list::-webkit-scrollbar-thumb,aside::-webkit-scrollbar-thumb{background:#34363a;border-radius:0}
+  #list::-webkit-scrollbar-thumb:hover,aside::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+  #stage{background:#060707}
+  #map{position:relative;z-index:1}
+  #stage::before{
+    display:block;content:"";position:absolute;inset:16px;z-index:2;pointer-events:none;
+    border:1px solid rgba(242,194,0,.42);
+    background:
+      linear-gradient(var(--accent),var(--accent)) left top/26px 2px no-repeat,
+      linear-gradient(var(--accent),var(--accent)) left top/2px 26px no-repeat,
+      linear-gradient(var(--accent),var(--accent)) right top/26px 2px no-repeat,
+      linear-gradient(var(--accent),var(--accent)) right top/2px 26px no-repeat,
+      linear-gradient(var(--accent),var(--accent)) left bottom/26px 2px no-repeat,
+      linear-gradient(var(--accent),var(--accent)) left bottom/2px 26px no-repeat,
+      linear-gradient(var(--accent),var(--accent)) right bottom/26px 2px no-repeat,
+      linear-gradient(var(--accent),var(--accent)) right bottom/2px 26px no-repeat;
+  }
+  #stage::after{
+    display:block;content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px),
+      radial-gradient(circle at 50% 48%, transparent 58%, rgba(0,0,0,.3));
+    opacity:.55;
+  }
+  .ak-hud{
+    position:absolute;inset:0;z-index:3;pointer-events:none;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;
+    color:rgba(242,242,239,.62);text-shadow:0 0 8px rgba(0,0,0,.9);
+  }
+  .ak-hud span{position:absolute;padding:3px 6px;background:rgba(0,0,0,.36);border:1px solid rgba(242,194,0,.22)}
+  .ak-hud .hud-tl{left:28px;top:28px;color:var(--accent)}
+  .ak-hud .hud-tr{right:28px;top:28px}
+  .ak-hud .hud-bl{left:28px;bottom:42px}
+
+  .mapui{right:20px;bottom:20px;gap:4px}
+  .mapui button{
+    width:36px;height:36px;border:1px solid var(--line2);background:#0c0d0e;
+    color:var(--ink2);font-family:var(--mono);font-size:14px;border-radius:0;
+    box-shadow:3px 3px 0 rgba(0,0,0,.42);
+  }
+  .mapui button:hover{background:var(--accent);border-color:var(--accent);color:#090909}
+  .tip{
+    background:#0b0c0d;border:1px solid var(--accent);border-left:4px solid var(--accent);
+    border-radius:0;font-family:var(--mono);letter-spacing:.06em;
+    box-shadow:6px 6px 0 rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.5);
+  }
+  .tip .tipn{font-family:var(--sans);font-weight:700;letter-spacing:.03em}
+  .tip .tipk{font-family:var(--mono);color:var(--accent);border-left-color:var(--line2)}
+
+  aside{
+    position:relative;border-left:1px solid var(--line2);
+    background:linear-gradient(180deg,#111213,#0b0c0d);
+  }
+  aside::before{
+    content:"RECORD";position:absolute;right:22px;top:18px;
+    font:9px var(--mono);letter-spacing:.22em;color:var(--dim2);pointer-events:none;
+  }
+  .piece{padding:30px 32px 46px}
+  .piece::before{content:"";display:block;width:38px;height:3px;background:var(--accent);margin-bottom:20px}
+  .kind{
+    font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#0a0a0a;
+    background:var(--accent);border:none;padding:4px 9px;margin-bottom:12px;font-weight:700;
+  }
+  aside h2{
+    font-family:var(--serif);font-size:30px;letter-spacing:.02em;font-weight:900;
+    line-height:1.16;margin:0 0 12px;
+  }
+  .flag{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--dim);margin-bottom:16px}
+  .flagbox{border-radius:0;border-color:var(--line2)}
+  .tabs{border-bottom:1px solid var(--line2);margin:18px 0 18px}
+  .tabs button{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;padding:9px 13px;
+    border-bottom:2px solid transparent;
+  }
+  .tabs button:hover{color:var(--ink)}
+  .tabs button.on{
+    color:var(--accent);border-bottom-color:var(--accent);
+    background:linear-gradient(180deg, transparent, rgba(242,194,0,.08));
+  }
+  .one{
+    border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin-bottom:18px;
+    background:linear-gradient(90deg, rgba(242,194,0,.055), transparent 82%);
+    color:var(--ink);font-size:13px;line-height:1.9;
+  }
+  .sec{padding-top:12px;border-top:1px solid rgba(255,255,255,.075);margin-bottom:13px}
+  .sec b,.payer b,.doubt b{
+    font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--accent);
+  }
+  .sec p{color:var(--ink2);font-size:12.5px;line-height:1.9}
+  .payer{
+    border-left:3px solid var(--ember);
+    background:linear-gradient(90deg, rgba(227,82,63,.15), transparent 86%);
+  }
+  .doubt{
+    border-left:3px solid var(--accent);
+    background:linear-gradient(90deg, rgba(242,194,0,.09), transparent 86%);
+  }
+  .mapbtn{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;
+    border:1px solid var(--accent);color:var(--accent);border-radius:0;padding:8px 13px;
+  }
+  .mapbtn:hover{background:var(--accent);color:#0a0a0a}
+  .hint{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--dim2)}
+
+  footer{
+    position:relative;border-top:1px solid var(--line2);background:#0b0b0c;
+    min-height:64px;padding:8px 24px;
+  }
+  footer::before{content:"";position:absolute;left:0;top:-1px;width:130px;height:2px;background:var(--accent)}
+  .yearmark,.hintbar{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em}
+  input[type=range]::-webkit-slider-runnable-track{
+    height:3px;border-radius:0;
+    background:linear-gradient(90deg,var(--accent),#6a5c20 55%,var(--ember));
+  }
+  input[type=range]::-webkit-slider-thumb{
+    width:11px;height:11px;border-radius:0;transform:none;margin-top:-4px;
+    background:#0b0b0c;border:2px solid var(--accent);
+    box-shadow:0 0 0 2px #0b0b0c,0 0 0 3px rgba(242,194,0,.24);
+  }
+  input[type=range]:focus::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(242,194,0,.2)}
+  .year{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink)}
+  .legend{font-family:var(--mono);font-size:9px;letter-spacing:.03em}
+  .legend span.on svg{filter:drop-shadow(0 0 6px rgba(242,194,0,.55))}
+
+  .modal{background:rgba(0,0,0,.8)}
+  .sheet{
+    border:1px solid var(--line2);border-top:3px solid var(--accent);
+    background:#0c0d0e;border-radius:0;
+    box-shadow:10px 10px 0 rgba(0,0,0,.32),0 30px 80px rgba(0,0,0,.58);
+  }
+  .sheet h3{font-family:var(--serif);font-weight:900;letter-spacing:.06em}
+  .sheet .en{font-family:var(--mono);color:var(--dim2)}
+  .sheet b{color:var(--accent)}
+  .sheet .close{
+    font-family:var(--mono);font-size:9.5px;border:1px solid var(--line2);border-radius:0;
+  }
+  .sheet .close:hover{border-color:var(--accent);color:var(--accent)}
+  .toast{
+    border:1px solid var(--accent);border-left:4px solid var(--accent);background:#0b0c0d;
+    font-family:var(--mono);font-size:10px;letter-spacing:.05em;border-radius:0;
+  }
+  .ctrymap{background:#080909;border:1px solid var(--line2);border-radius:0}
+  .ctrycap{font-family:var(--mono);color:var(--accent)}
+  .sheet.wide{border-top-color:var(--accent)}
+  @media (max-width:900px){
+    .brand{width:30px;height:30px}
+    header{height:56px;padding:0 14px}
+    h1{font-size:18px;letter-spacing:.12em}
+    nav button{padding:8px 10px;font-size:9px}
+    nav button::before{display:none}
+    .ak-hud .hud-tr{display:none}
+    .ak-hud span{font-size:7.5px}
+    .piece{padding:22px 20px 34px}
+    aside h2{font-size:25px}
+    footer{padding:10px 14px}
+  }
+  @media print{
+    #stage::before,#stage::after,.ak-hud{display:none!important}
+  }
+  /* ---------- 国家边界选中光效 ---------- */
+  #cam .hotspot{fill:transparent;stroke:transparent;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .18s,stroke .18s}
+  #cam .hotspot:hover{fill:rgba(242,194,0,.10);stroke:rgba(242,194,0,.58)}
+  #cam .hotspot.on{fill:rgba(242,194,0,.05);stroke:rgba(242,194,0,.30)}
+  #cam .country-core{fill:rgba(242,194,0,.07);stroke:#f2c200;stroke-width:2.2;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <img class="brand" src="assets/logo.jpg" alt="玛门">
+  <span class="dot"></span>
+  <h1>降 罚</h1>
+  <span class="tagline">玛门 · 观测站 · 星历纪年</span>
+  <nav>
+    <button id="tab-map" class="on">地图 ATLAS</button>
+    <button id="tab-world">世界 WORLD</button>
+    <button id="tab-about">说明 ABOUT</button>
+  </nav>
+</header>
+
+<main>
+  <div id="rail">
+    <div class="rail-hd">
+      <div class="t">地区索引 REGIONS</div>
+      <div class="searchwrap">
+        <input id="search" type="search" placeholder="搜索国家 / 城市 / 关键词" aria-label="搜索地区" autocomplete="off">
+        <button id="searchClear" class="searchclear" type="button" aria-label="清除搜索" hidden>×</button>
+      </div>
+      <div class="searchmeta" id="searchMeta" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div id="stage">
+    <svg id="map" viewBox="0 0 1920 1357" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="mapTitle mapDesc">
+      <title id="mapTitle">降罚 · 玛门地图</title>
+      <desc id="mapDesc">玛门世界地图。点击图中主要区域或左侧索引查看地区档案。</desc>
+      <g id="cam"></g>
+    </svg>
+    <div class="ak-hud" aria-hidden="true">
+      <span class="hud-tl">MAP // 01</span>
+      <span class="hud-tr">ARCHIVE // 17 REGIONS</span>
+      <span class="hud-bl">MAMMON · RAIN OBSERVATION</span>
+    </div>
+    <div class="mapui">
+      <button id="zin" title="放大" aria-label="放大">+</button>
+      <button id="zout" title="缩小" aria-label="缩小">−</button>
+      <button id="zrst" title="复位" aria-label="复位">⌂</button>
+      <button id="printBtn" title="打印" aria-label="打印">⎙</button>
+      <button id="exportBtn" title="导出当前视图 SVG" aria-label="导出当前视图 SVG">⇩</button>
+      <button id="copyLink" title="复制当前视图链接" aria-label="复制当前视图链接">⧉</button>
+    </div>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <aside>
+    <div class="piece" id="panel"></div>
+  </aside>
+</main>
+
+<footer>
+  <span>时间</span>
+  <div class="yearslider">
+    <input id="year" type="range" min="0" max="4" step="1" value="4" aria-label="年份" aria-valuetext="诺亚 160 年（星历 460）">
+    <div class="yearmarks" id="yearmarks" aria-label="关键年份"></div>
+  </div>
+  <span class="year" id="yearLabel">诺亚 160 年（星历 460）</span>
+  <span class="hintbar" id="yearHint">抑雨强度 · 拖动查看</span>
+  <span class="hintbar" id="lvlNote" style="color:var(--ink2)">全图 · 中雨</span>
+  <span class="legend">
+    <span data-lvl="0" style="--lc:#5a6f80"><svg viewBox="0 0 16 20" width="9" height="11"><path d="M8 1C8 1 14.5 8.6 14.5 12.2A6.5 6.5 0 0 1 1.5 12.2C1.5 8.6 8 1 8 1Z" fill="#5a6f80" stroke="rgba(210,232,238,.55)" stroke-width=".9"/></svg>毛毛雨</span>
+    <span data-lvl="1" style="--lc:#3d4f5c"><svg viewBox="0 0 16 20" width="10" height="13"><path d="M8 1C8 1 14.5 8.6 14.5 12.2A6.5 6.5 0 0 1 1.5 12.2C1.5 8.6 8 1 8 1Z" fill="#3d4f5c" stroke="rgba(210,232,238,.55)" stroke-width=".9"/></svg>小雨</span>
+    <span data-lvl="2" style="--lc:#26343d"><svg viewBox="0 0 16 20" width="11" height="14"><path d="M8 1C8 1 14.5 8.6 14.5 12.2A6.5 6.5 0 0 1 1.5 12.2C1.5 8.6 8 1 8 1Z" fill="#26343d" stroke="rgba(210,232,238,.55)" stroke-width=".9"/></svg>中雨</span>
+    <span data-lvl="3" style="--lc:#141c22"><svg viewBox="0 0 16 20" width="13" height="16"><path d="M8 1C8 1 14.5 8.6 14.5 12.2A6.5 6.5 0 0 1 1.5 12.2C1.5 8.6 8 1 8 1Z" fill="#141c22" stroke="rgba(210,232,238,.55)" stroke-width=".9"/></svg>大雨</span>
+    <span data-lvl="4" style="--lc:#070b0e"><svg viewBox="0 0 16 20" width="14" height="18"><path d="M8 1C8 1 14.5 8.6 14.5 12.2A6.5 6.5 0 0 1 1.5 12.2C1.5 8.6 8 1 8 1Z" fill="#070b0e" stroke="rgba(210,232,238,.55)" stroke-width=".9"/></svg>暴雨</span>
+  </span>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="信息窗口">
+  <div class="sheet" id="sheet" tabindex="-1"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="print-only print-head">降罚 · 玛门观测图</div>
+
+<script>
+const RAIN = ["#5a6f80","#3d4f5c","#26343d","#141c22","#070b0e"];
+const LVL = ["毛毛雨","小雨","中雨","大雨","暴雨"];
+function h32(str){ let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rnd(id, y){ return (h32(id + "#" + y) % 1000) / 1000; }
+function rainAt(r, y){
+  const base = r.rain[y];
+  const chaos = 1 + y * 0.18;
+  const j = (rnd(r.id, y) * 2 - 1) * 1.45 * chaos;
+  let v = Math.round(base + j);
+  if (r.cap != null) v = Math.min(v, r.cap);
+  return Math.max(0, Math.min(4, v));
+}
+const YEARS = ["星历 300 年 · 抑雨爆发","诺亚 1 年（星历 301）","诺亚 35 年 · 空窗结束","诺亚 100 年（星历 400）","诺亚 160 年（星历 460）"];
+
+
+const REGIONS = [
+  {
+    id:"federation", biz:"农业", bizg:"资源",
+    payer:"种稻的人——粮仓区用姓与氏记人口，收成先交玛尼，剩下的才留给不夜城。", name:"人类联邦合众国", kind:"国家", flag:"eagle",
+    rain:[2,3,3,3,3], tex:"plain", cx:196, cy:424,
+    d:"M 78,352 C 96,318 138,300 182,304 C 222,308 252,326 286,340 C 318,354 344,378 350,410 C 356,444 338,484 302,514 C 266,544 212,558 164,548 C 116,538 78,508 64,468 C 50,428 58,384 78,352 Z",
+    one:"一个由粮仓供养、却否认粮仓的共和国。旗是双头鹰——两个头，都朝外看。",
+    d2:{ geo:"玛门西南。国土类型：平原与山地。南岸稻谷、北岸不夜城；东边是山，首都在山脚下。",
+        soc:"统治民族：人类（波拿巴皇室）。主要民族：人类——全玛门唯一「统治与被统治是同一个民族」的国家，所以它敢公开瞧不起任何种族。",
+        place:"玛尼的国会走廊：墙上挂着历代总统，中间那幅是前文明的卫星照片。",
+        org:"总统府、粮食总局、边境军。目前不打仗——为了继承全部遗产，它暂时只做粮食交易。",
+        people:"粮仓区多姓＋氏：陈南山、雷北川。首都的人已经只剩姓。",
+        further:"《世界版图设定》人类联邦合众国。"},
+    doubt:"一个「合众国」为什么需要双头鹰？两个头，是指两个首都，还是两个民族？"
+  },
+  {
+    id:"pagna", biz:"矿业", bizg:"资源",
+    payer:"类人矿工——山羊统治，类人下去挖，塌方名单不登报。", name:"帕格纳", kind:"国家", flag:"hexagram",
+    rain:[2,3,3,3,3], tex:"mtn", cx:484, cy:356,
+    d:"M 366,318 L 392,286 L 416,300 L 436,266 L 460,282 L 484,252 L 508,272 L 534,256 L 558,278 L 584,262 L 606,292 L 620,330 L 606,362 L 618,392 L 598,424 L 570,414 L 546,444 L 516,428 L 490,452 L 462,434 L 436,450 L 410,428 L 388,440 L 372,406 L 352,378 L 364,346 Z",
+    one:"一个把神罚画在旗上的矿业国。山是他们的，雨是别人的。",
+    d2:{ geo:"玛门中部。国土类型：高山与谷底并存。地上是高耸的山脉，地下是绵延的矿洞；平原太少，一条谷就是一座粮仓。",
+        soc:"统治民族：山羊。主要民族：类人（动物转化，兽化程度不高，只带部分动物特征）。重工立国，缺粮——所以「对类人友善、排斥人类」不是宽容，是算术。",
+        place:"第三矿井：白天出矿，晚上出尸。",
+        org:"矿业公会（实际掌权）、边境守备；与东边的凯茵帝国同盟。",
+        people:"（待命名）",
+        further:"《世界版图设定》帕格纳。"},
+    doubt:"六芒星是六道的意思吗？如果是——一个把神罚当作国徽的国家，到底在拜什么？"
+  },
+  {
+    id:"kain", biz:"渔业", bizg:"资源",
+    payer:"渔民——海军是国家的，船是船东的，人是海里的。", name:"凯茵帝国", kind:"国家", flag:"lion",
+    rain:[2,3,3,3,3], tex:"wave", cx:806, cy:280,
+    d:"M 700,262 C 736,238 796,230 846,244 C 884,254 898,276 884,298 C 862,326 806,332 758,320 C 716,310 686,288 700,262 Z"
+     +" M 872,336 C 898,326 926,334 930,354 C 933,374 908,386 888,378 C 870,370 862,348 872,336 Z"
+     +" M 706,352 C 730,344 752,354 748,370 C 744,386 718,390 704,380 C 694,370 696,358 706,352 Z"
+     +" M 800,368 C 820,362 836,370 834,382 C 831,394 810,398 798,390 C 790,384 792,374 800,368 Z",
+    one:"一个把狮子画在旗上的海洋帝国。他们失去了天空，于是把海变成了陆地。",
+    d2:{ geo:"玛门东部。国土类型：多个岛屿连成一片。海岸线极长，国土就是一条船队。",
+        soc:"统治民族：狮类。主要民族：类人。以捕鱼起家，如今有玛门规模最大、最有组织的海军——水上几乎无敌，代价是几乎丧失了制空权。",
+        place:"母港：船坞比城市大，孩子先学会看潮汐，再学会写字。",
+        org:"海军部、渔业公会；因为没有空军，被迫与帕格纳同盟。",
+        people:"（待命名）",
+        further:"《世界版图设定》凯茵帝国。"},
+    doubt:"一个靠海活着的国家，旗上为什么是狮子——陆地的兽？是祖先来自内陆，还是狮子只是王权？"
+  },
+  {
+    id:"ural", biz:"工业", bizg:"制造", ice:1, cap:1,
+    payer:"票数最少的那个区——供暖是投票决定的，所以总有一个区被决定。", name:"乌拉尔联邦", kind:"国家", flag:"iceberg",
+    rain:[0,1,1,1,2], tex:"ice", cx:452, cy:142,
+    d:"M 248,148 C 300,136 380,126 462,130 C 540,133 606,118 668,124 C 700,127 706,140 692,150 C 656,162 596,158 528,158 C 460,158 372,164 316,166 C 276,167 240,158 248,148 Z"
+     +" M 380,86 C 430,78 496,74 548,84 C 578,90 570,102 538,105 C 486,110 428,110 394,103 C 372,99 368,92 380,86 Z",
+    one:"一个把冰山绣在旗上的国家——它在旗上承认自己只露出一角。",
+    d2:{ geo:"玛门最北端。国土类型：多个岛屿连成一片，海面半年是冰。全图唯一降雪的地方。",
+        soc:"统治方式：任何本地户口居民都可投票选举当总统——全玛门唯一的民选政府。主要民族：混居，人类与类人不分街区。",
+        place:"墨色酒馆的旧址——第一桶金在吧台上，不在钻井上。",
+        org:"商会（实际权力）、油井工会、气象署。石油的启动资金来自酒水与大衣。",
+        people:"（待命名）",
+        further:"《世界版图设定》乌拉尔联邦。"},
+    doubt:"雪到底变不变人？官方从没承认过——可每年都有人去淋雪，每年都有人没回来。"
+  },
+  {
+    id:"stdenis", biz:"贸易", bizg:"流通",
+    payer:"保险费——账本撑着国境，账本一薄，国境就薄。", name:"圣丹尼斯", kind:"国家", flag:"stdenis",
+    rain:[2,3,3,3,3], tex:"plain", cx:512, cy:484,
+    d:"M 436,478 C 468,464 528,460 570,468 C 600,474 612,486 600,496 C 578,506 510,508 468,502 C 440,498 426,490 436,478 Z",
+    one:"全玛门唯一没有军队的大国。它把国防写成了一份合同。",
+    d2:{ geo:"玛门正中的大平原。帕格纳的山、合众国的田、凯茵的海在这里接头；地底下是稀有矿物，地面上是粮食储备。",
+        soc:"统治民族：蛇人。主要民族：混居。靠中转活着——谁的东西都要从这儿过一遍，所以谁都不敢让它倒。",
+        place:"中央交易所：一层换粮，二层换矿，三层只换消息。",
+        org:"商会、外交部，以及一支「按年续费」的防务——它向回声协定购买了最高等级的保护措施。",
+        people:"（待命名）",
+        further:"《世界版图设定》圣丹尼斯。旗色与亚特兰蒂斯相反：两国吵了一百年谁先挂旗。"},
+    doubt:"一个买保护的国家，保费涨到付不起的那天，会发生什么？"
+  },
+  {
+    id:"atlantis", biz:"科研", bizg:"制造",
+    payer:"被实验的赛斯特——他们适应了毒水，代价写在下一代身上。", name:"亚特兰蒂斯", kind:"国家", flag:"atlantis",
+    rain:[1,1,2,2,2], tex:"deep", cx:812, cy:438,
+    d:"M 730,424 L 774,414 L 818,420 L 862,412 L 900,426 L 890,452 L 844,464 L 798,456 L 752,462 L 724,446 Z",
+    one:"为躲雨跳进海里，发现海也是雨的。于是他们往更深的地方走，一路走成了另一个物种。",
+    d2:{ geo:"凯茵帝国以南的巨大海沟。浅水被抑雨毒化，能活的地方只有更深处——越深越安全，也越回不来。",
+        soc:"统治民族／主要民族：赛斯特（鱼人）。水中体质进一步强化，代价是离水即衰。全族靠不断对自己做实验活着。",
+        place:"泪石工坊：西西弗斯泪石在这里成型，每一块都记着一个没回来的人。",
+        org:"研究院（实际政府）、深潜队，以及一份从不对外公布的死亡名单。",
+        people:"（待命名）",
+        further:"《世界版图设定》亚特兰蒂斯。降雨层按海面标注，不代表沟底。"},
+    doubt:"他们是「进化」了，还是被雨逼成了一个新物种？这两句话在政治上不是一回事。"
+  },
+  {
+    id:"salem", biz:"殖民", bizg:"武力", cap:0,
+    payer:"纯血皇族的命——屏障靠血统活着，于是近亲通婚成了国策。", name:"萨莱茵", kind:"国家", flag:"salem",
+    rain:[0,0,0,0,0], tex:null, cx:858, cy:126,
+    ring:{cx:858, cy:124, rx:106, ry:48},
+    d:"M 796,116 C 834,102 892,100 918,114 C 940,126 934,146 904,154 C 866,164 812,163 788,149 C 770,138 776,125 796,116 Z"
+     +" M 852,84 C 866,78 884,80 888,90 C 891,99 876,104 864,100 C 854,97 846,90 852,84 Z",
+    one:"全玛门唯一不下雨的地方。代价是：撑住这片天的，是一个家族的血。",
+    d2:{ geo:"天空岛。虚线之内是屏障，屏障之内无雨；屏障之外是他们三百年扩张出来的殖民地：恩格鲁、萨格鲁。",
+        soc:"统治民族：卓耿（龙人）。主要民族：乌鸣（鸟人）。天空岛资源有限，人口却在长——所以它必须一直往外打。",
+        place:"屏障枢机：一间没有窗的石室，皇室血脉在里面轮流值守。",
+        org:"龙庭、殖民地总督府，以及一支专门回收逃奴的空军。",
+        people:"恩格鲁末代皇室（已死，遗言见下）。",
+        further:"遗言：「龙族的最强斗士来自你们的傲慢，而你们永远得不到他！」",
+        },
+    doubt:"屏障靠「纯血活着」。那么近亲通婚、血统衰弱——是外敌先来，还是自己先撑不住？"
+  },
+  {
+    id:"echo", biz:"军事", bizg:"武力",
+    payer:"共鸣者的身体——鲸背上每一份保护，都是某个人的消耗。", name:"回声协定", kind:"组织", flag:"echo",
+    rain:[1,1,2,2,2], tex:null, cx:256, cy:252,
+    ring:{cx:256, cy:250, rx:92, ry:54},
+    d:"M 186,250 C 214,226 262,218 296,228 C 320,235 328,252 312,264 C 282,284 224,286 196,272 C 180,264 178,256 186,250 Z"
+     +" M 314,246 L 342,236 L 336,262 Z",
+    one:"人类的保护伞，踩在一只投降的怪物背上。",
+    d2:{ geo:"没有领土。主基地建在一头水陆空全面行动的巨大鲸鱼形神罚背上，小会所散布各国。虚线是它今天的锚地——明天可能不在这儿。",
+        soc:"全部接纳，由最强的几个担任七罪。第一代【傲慢】石清于星历 335 年创建，从此全球有了一个「官方保护伞」。",
+        place:"鲸背上的议事厅：地板是活的，开会时能感觉到它在呼吸。",
+        org:"七罪（傲慢／暴食／贪婪／嫉妒／懒惰／暴怒／色欲）、各番队，以及一套分级收费的保护合同。",
+        people:"石清（第一代傲慢）、张顺水（暴食）、秋澜（心脏）、陈娅（四番队队长）。",
+        further:"《世界版图设定》回声协定。第一代暴食是萨莱茵皇室成员——它不消灭敌人，它把敌人变成席位。"},
+    doubt:"一头被一个人打服的鲸，凭什么替所有人挡雨？它的忠诚写在谁的合同里？"
+  },
+  {
+    id:"mani", biz:"行政", bizg:"治理", name:"玛尼（首都）", kind:"城市", flag:null,
+    rain:[3,3,3,3,4], tex:null, cx:288, cy:472,
+    d:"M 268,458 L 300,452 L 308,482 L 276,490 Z",
+    one:"前文明的遗产都在这儿。科技最前沿，米是进口的。",
+    d2:{ geo:"合众国东部，建在旧文明的废墟上；地下三层是前朝的排水系统，现在还在用。",
+        soc:"技术官僚聚居，瞧不起任何种族，也瞧不起本国农民。",
+        place:"中央档案馆：断代期之前的卷宗全部烧毁，只剩目录。",
+        org:"科学院、总统府。",
+        people:"（待命名）",
+        further:"《世界版图设定》首都玛尼。"},
+    doubt:"一个靠进口粮食的首都，在战争里能撑几天？"
+  },
+  {
+    id:"nightcity_s", biz:"服务业", bizg:"流通", name:"不夜城 · 南", kind:"城市", flag:null,
+    rain:[2,2,3,3,3], tex:null, cx:152, cy:430,
+    d:"M 132,418 L 168,412 L 174,444 L 138,450 Z",
+    one:"名字叫不夜，规矩是入夜就熄灯。",
+    d2:{ geo:"合众国南境的产粮核心，城比田小，田比城重要。",
+        soc:"人口以农户为主，姓氏是姓＋氏。",
+        place:"城南的烘干站：全城唯一二十四小时开工的地方。",
+        org:"粮食总局南区分局。",
+        people:"陈南山、雷北川（粮仓区常见姓氏）。",
+        further:"《世界规则总纲》湿度与积水条目。"},
+    doubt:"一座农业城市为什么叫「不夜」——是讽刺，还是它真的曾经亮过？"
+  },
+  {
+    id:"nightcity_n", biz:"服务业", bizg:"流通", name:"不夜城 · 北", kind:"城市", flag:null,
+    rain:[2,3,3,3,3], tex:null, cx:112, cy:342,
+    d:"M 96,332 L 128,326 L 134,354 L 102,360 Z",
+    one:"北边那座不夜城，灯是给边境军留的。",
+    d2:{ geo:"靠近北境前线，城墙比楼高。",
+        soc:"驻军多于居民，配给以军需优先。",
+        place:"北门岗楼：墙上钉着一张星线日的值守名单，去年的还没撕。",
+        org:"边境军第三镇。",
+        people:"（待命名）",
+        further:"《世界版图设定》城市结构。"},
+    doubt:"南北两座同名城市，是谁先叫这个名字的——又一笔没有档案的账。"
+  },
+  {
+    id:"rift", biz:"无主", bizg:"其他", name:"亚空间裂隙", kind:"特殊", flag:null,
+    rain:[4,4,4,4,4], tex:null, cx:652, cy:566,
+    d:"M 616,542 L 640,528 L 658,546 L 676,532 L 690,552 L 678,572 L 694,590 L 670,600 L 648,588 L 624,600 L 610,578 L 622,560 Z",
+    one:"不是洞，是一个吸不满的东西。它吸了一千年，然后开始吐。",
+    d2:{ geo:"地表塌陷，边界每年外移。仪器比人先知道它在长。",
+        soc:"无人居住，但一直有记录——仪器自己记的。",
+        place:"观测站 7 号：三个人轮班，负责记录它今天吸了多少。",
+        org:"归属不明：合众国说归它，帕格纳说归它，七罪说都不归。",
+        people:"（待命名）",
+        further:"《世界版图设定》玛门条目。"},
+    doubt:"如果它是有限的，那么「装满」是哪一天？有没有人在算这个日子。"
+  },
+  {
+    id:"blank", biz:"无主", bizg:"其他", name:"断代区", kind:"特殊", flag:null,
+    rain:[3,3,3,3,4], tex:"peat", cx:458, cy:552,
+    d:"M 386,532 C 420,516 470,510 512,520 C 546,528 556,548 542,566 C 522,586 470,590 428,582 C 396,576 376,554 386,532 Z",
+    one:"抑雨之后那几年，没有人在数日子。所以这里没有年份。",
+    d2:{ geo:"旧文明的废墟带，地图上标注为「无可靠纪年」。",
+        soc:"民间叫「雨中间」。在这里出生的人，生日只能写「雨前」或「雨后」。",
+        place:"一座没有门牌的车站，铁轨被雨泡成了铁锈色的河。",
+        org:"无。",
+        people:"（待命名）",
+        further:"历法条目：星历 300 → 诺亚元年之间。"},
+    doubt:"两国的国旗之争，就是因为这里的档案烧了。那——是谁烧的？"
+  },
+  {
+    id:"starwatch", biz:"观测", bizg:"其他", name:"星线观测台", kind:"特殊", flag:null,
+    rain:[2,2,2,2,3], tex:null, cx:414, cy:216,
+    d:"M 382,214 L 404,196 L 430,200 L 448,218 L 438,236 L 412,240 L 390,234 Z",
+    one:"每年一次，星星连成一线。那天雨会停，但神罚还在。",
+    d2:{ geo:"北境高地，全年云量最低的地方，坐在帕格纳的山脊上。",
+        soc:"一年只用一次，其余时间由守塔人一家住着。",
+        place:"塔顶的石盘：刻着三百年前的星线角度，误差不到一度。",
+        org:"各国共管（名义上）。",
+        people:"守塔人（世袭）。",
+        further:"《世界版图设定》星历条目。"},
+    doubt:"星线那天共鸣者失去力量，神罚不减。这一天怎么「抵」，七罪敢不敢公布？"
+  },
+  {
+    id:"engru", biz:"种植园", bizg:"资源",
+    payer:"被留下来的旧贵族——土地划给萨莱茵的封臣，收成记在别人的账上。",
+    name:"恩格鲁", kind:"国家", flag:"colony",
+    rain:[2,3,3,3,3], tex:"plain", cx:700, cy:92,
+    d:"M 660,80 C 676,66 700,62 722,70 C 742,78 748,96 736,108 C 720,122 690,124 672,114 C 656,105 652,92 660,80 Z",
+    one:"萨莱茵的两个殖民国之一。旧王国已经不存在了，只剩下一块地、一句遗言，和一群不知道自己属于谁的人。",
+    d2:{ geo:"玛门东北，萨莱茵屏障圈以南的陆缘。地势平缓，水网密布，是被强行改造成种植园的地方。",
+        soc:"统治民族：萨莱茵（龙族，派驻总督）。主要民族：人类与原住民混居，语言正在被替换。全境按种植园划区，不按村落。",
+        place:"旧王宫的台阶：新总督在上面办公，原住民在下面卖东西。",
+        org:"萨莱茵总督府、种植园公会。本地没有军队——被殖民地的军队是被禁止的。",
+        people:"（待命名）最后一个恩格鲁皇室成员死前喊了一句话，这句话现在没人敢复述。",
+        further:"《世界版图设定》萨莱茵条目：已殖民恩格鲁与萨格鲁。"},
+    doubt:"最后一个皇室死前喊的那句话，到底是什么？它可能是全书最贵的一句台词。"
+  },
+  {
+    id:"sagru", biz:"矿业", bizg:"资源",
+    payer:"下井的人——矿是萨莱茵的，塌方是本地人的。",
+    name:"萨格鲁", kind:"国家", flag:"colony",
+    rain:[2,3,3,3,3], tex:"mtn", cx:612, cy:140,
+    d:"M 586,128 C 598,116 618,114 632,124 C 646,134 644,152 630,160 C 614,169 594,166 586,154 C 580,145 580,136 586,128 Z",
+    one:"萨莱茵的两个殖民国之二。它存在的理由是地下有东西，不是地上有人。",
+    d2:{ geo:"恩格鲁以西，山地与矿脉。地表贫瘠，河谷狭窄，能种的地不到三成。",
+        soc:"统治民族：萨莱茵（派驻矿务官）。主要民族：人类矿工与被迁来的类人劳工。这里没有「本地人」这个概念——人被当作可替换的。",
+        place:"七号竖井：井口的登记簿只记产量，不记名字。",
+        org:"萨莱茵矿务厅、劳工承包行。萨莱茵的工业原料有相当一部分从这里出去。",
+        people:"（待命名）",
+        further:"《世界版图设定》萨莱茵条目。"},
+    doubt:"一个靠矿活着的殖民地，独立之后靠什么活？这个问题决定它是不是下一个帕格纳。"
+  },
+  {
+    id:"valrig", biz:"重工与铁路", bizg:"制造",
+    payer:"工人——铁路修到哪儿，税就收到哪儿；劳动券先发，粮食后到。",
+    name:"瓦尔瑞格", kind:"国家", flag:"train",
+    rain:[2,2,3,3,3], tex:"plain", cx:118, cy:142,
+    d:"M 58,92 C 92,66 150,62 186,84 C 206,98 210,122 196,146 C 180,170 154,190 126,204 C 96,216 70,212 56,194 C 36,172 36,138 46,114 C 50,104 52,98 58,92 Z",
+    one:"一个从铁路和煤烟里长出来的国家：熊人工人推翻了人类贵族，然后把世界最长的铁路修在自己的伤疤上。",
+    d2:{ geo:"位于人联附近的一个大国。国土类型：大片平原。原先极度贫穷，煤与铁沿河分布，铁路从矿区一直铺到人联边境。",
+        soc:"统治民族：混居（熊人领导层与人类底层工人）。主要民族：混居。一名熊人领导者带着一群底层工人推翻原有人类贵族，成立了这个还在襁褓中的国家。现在一切为了底层人民与强军。",
+        place:"中央站：第零公里处立着一块碑，上面刻着第一个死于筑路的工人的名字。",
+        org:"铁路总局、工人议会、国防军。全世界最长的铁路由他们造出。",
+        people:"（待命名）",
+        further:"《世界版图设定》瓦尔瑞格。"},
+    doubt:"一个把「反抗贵族」写进开国叙事、却靠重工与军备维持的国家：它是在保护工人，还是在制造新的贵族？"
+  },
+
+];
+
+const FLAGS = {
+  eagle:'<svg viewBox="0 0 26 16"><rect width="26" height="16" fill="#1b3a6b"/><path d="M13 3c1.8 0 2.8 1.1 3.2 2.3l3.2-1.2-2.1 2.6 3.2.2-2.8 2 1.7 2.5-3.1-.9.4 3.1-2.1-2.4-1.1 2.7-1.1-2.7-2.1 2.4.4-3.1-3.1.9 1.7-2.5-2.8-2 3.2-.2-2.1-2.6 3.2 1.2C10.2 4.1 11.2 3 13 3z" fill="#e8eef6"/></svg>',
+  hexagram:'<svg viewBox="0 0 26 16"><rect width="26" height="16" fill="#f4f4ef"/><path d="M13 2.4l2.9 5h-5.8z" fill="none" stroke="#1b3a6b" stroke-width="1"/><path d="M13 13.6l-2.9-5h5.8z" fill="none" stroke="#1b3a6b" stroke-width="1"/></svg>',
+  lion:'<svg viewBox="0 0 26 16"><rect width="26" height="16" fill="#2f6b3a"/><circle cx="13" cy="8" r="4.4" fill="#e9e3cf"/><circle cx="13" cy="8" r="2.6" fill="#2f6b3a"/></svg>',
+  iceberg:'<svg viewBox="0 0 26 16"><rect width="26" height="16" fill="#bcd8e6"/><path d="M4 12l5-7 4 5 3-3 6 5z" fill="#f2f6f8"/><path d="M7 12l2.5-3.5L12 12z" fill="#c9d8de"/></svg>',
+  stdenis:'<svg viewBox="0 0 26 16"><rect width="13" height="16" fill="#b23a32"/><rect x="13" width="13" height="16" fill="#2f6b46"/><rect x="12.45" width="1.1" height="16" fill="#c9a24a"/><path d="M4 8h5M17 8h5" stroke="rgba(255,255,255,.55)" stroke-width=".8"/></svg>',
+  atlantis:'<svg viewBox="0 0 26 16"><rect width="26" height="8" fill="#2b6ca3"/><rect y="8" width="26" height="8" fill="#f2f6f8"/></svg>',
+  salem:'<svg viewBox="0 0 26 16"><rect width="26" height="16" fill="#c9a24a"/><path d="M12.4 8.4C9.2 5.4 5.4 4.9 3.2 6.2c2.3.2 4.6 1.6 6.3 3.5.5.5 1.4.7 2.1.4z" fill="#fbf8ef"/><path d="M13.6 8.4c3.2-3 7-3.5 9.2-2.2-2.3.2-4.6 1.6-6.3 3.5-.5.5-1.4.7-2.1.4z" fill="#fbf8ef"/><circle cx="13" cy="8" r="1.3" fill="#fbf8ef"/></svg>',
+  echo:'<svg viewBox="0 0 26 16"><rect width="26" height="16" fill="#f7f7f4"/><circle cx="13" cy="8" r="4.6" fill="none" stroke="#2a2a28" stroke-width="1"/><path d="M13 2.6v10.8M7.4 8h11.2" stroke="#2a2a28" stroke-width=".8"/></svg>',
+colony:'<svg viewBox="0 0 26 16"><rect width="26" height="16" fill="#c9a24a"/><path d="M12.2 8.6C8.8 5.2 4.6 4.7 2.2 6.1c2.5.2 5 1.7 6.8 3.8.6.6 1.6.8 2.3.5z" fill="#fbf8ef"/><path d="M13.8 8.6c3.4-3.4 7.6-3.9 10-2.5-2.5.2-5 1.7-6.8 3.8-.6.6-1.6.8-2.3.5z" fill="#fbf8ef"/><circle cx="13" cy="8.4" r="1.2" fill="#fbf8ef"/><rect x="12.2" y="0" width="1.6" height="16" fill="#3a2f1c" opacity=".55"/></svg>',
+  train:'<svg viewBox="0 0 26 16"><rect width="26" height="16" fill="#15171a"/><path d="M4 10h12l3-4h3v6h-2v-2h-2v2H7v-2H4z" fill="#e9e5d8"/><circle cx="7" cy="12" r="1.8" fill="#e9e5d8"/><circle cx="15" cy="12" r="1.8" fill="#e9e5d8"/><rect x="18" y="3" width="2" height="3" fill="#e9e5d8"/><circle cx="20" cy="2" r="1.2" fill="#cfc9b8"/></svg>',
+};
+const FLAG_NAMES = {
+  eagle:"蓝底双头鹰", hexagram:"白底蓝六芒星", lion:"绿底雄狮狮头", iceberg:"浅蓝底灰白冰山",
+  stdenis:"红绿双色旗（金线分界）", atlantis:"蓝白双色方旗", salem:"金色方旗加白色羽翼", echo:"纯白旗帜加特殊符文", colony:"萨莱茵殖民地旗（金底白翼加枷锁）", train:"黑色方旗加蒸汽火车头"
+};
+
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const cam = document.getElementById("cam");
+const panel = document.getElementById("panel");
+const list = document.getElementById("list");
+const chips = document.getElementById("chips");
+const search = document.getElementById("search");
+const yearInput = document.getElementById("year");
+const yearLabel = document.getElementById("yearLabel");
+const tip = document.getElementById("tip");
+const searchMeta = document.getElementById("searchMeta");
+const searchClear = document.getElementById("searchClear");
+const yearmarks = document.getElementById("yearmarks");
+
+const KIND_COLOR = {"国家":"#9ec3b0","城市":"#c9a06a","组织":"#7ea6bd","地区":"#a58fbf","特殊":"#8fa3ab"};
+const FLAG_COLOR = {eagle:"#3f74b8", hexagram:"#2f7fa8", lion:"#4b8a44", iceberg:"#9fc6d8", stdenis:"#b23a32", atlantis:"#2f6ea8", salem:"#d9b25c", echo:"#eae7db", colony:"#c9a24a", train:"#8a8f96"};
+function flagColor(r){ return (r.flag && FLAG_COLOR[r.flag]) || KIND_COLOR[r.kind] || "#9ec3b0"; }
+let current = null;
+let filterKind = "全部";
+let filterBiz = "全部";
+let query = "";
+const REGION_BY_ID = new Map(REGIONS.map(r => [r.id, r]));
+const MAP_IMAGE = "assets/worldmap.jpg";
+const MAP_W = 1920, MAP_H = 1357;
+const HOTSPOTS = {
+  federation:{cx:625, cy:955, rx:375, ry:255},
+  pagna:{cx:1665, cy:925, rx:235, ry:235},
+  kain:{cx:1465, cy:400, rx:415, ry:350},
+  ural:{cx:520, cy:210, rx:490, ry:160},
+  stdenis:{cx:850, cy:520, rx:470, ry:230},
+  atlantis:{cx:255, cy:640, rx:215, ry:170},
+  salem:{cx:245, cy:1180, rx:190, ry:140},
+  echo:{cx:610, cy:1258, rx:190, ry:98},
+  mani:{cx:502, cy:900, rx:98, ry:75},
+  nightcity_s:{cx:422, cy:1025, rx:138, ry:65},
+  valrig:{cx:1205, cy:860, rx:285, ry:160}
+};
+const BOUNDS = {
+  federation: "M503 663 L556 687 L619 701 L640 709 L752 731 L841 768 L868 783 L889 817 L905 849 L906 858 L918 874 L917 877 L943 906 L966 948 L1030 1048 L1102 1049 L1096 1064 L1106 1080 L1116 1159 L1116 1261 L1105 1257 L1094 1261 L1045 1257 L1043 1251 L1047 1249 L1035 1247 Z M830 829 L828 848 L816 854 L808 853 L799 847 L786 847 L784 851 L721 850 L721 853 L715 855 L690 858 L688 863 L674 873 L673 883 L675 885 L678 880 L699 879 L702 884 L701 904 L719 909 L731 921 L739 918 L744 910 L753 907 L753 897 L761 892 L764 885 L777 885 L781 890 L781 917 L790 925 L791 934 L797 939 L797 955 L791 963 L795 980 L803 983 L811 995 L825 994 L840 997 L844 1002 L863 1002 L887 993 L888 978 L899 969 L899 963 L892 959 L889 950 L892 944 L889 939 L889 924 L898 914 L899 899 L896 892 L899 887 L896 887 L894 880 L886 880 L878 873 L873 858 L862 852 L853 852 L847 836 L834 834 Z M336 1031 L341 1031 L343 1035 L352 1035 L353 1039 L363 1039 L365 1045 L367 1039 L373 1039 L375 1045 L381 1039 L379 1031 Z M581 1092 L570 1099 L550 1100 L534 1112 L516 1112 L515 1118 L505 1126 L483 1121 L473 1129 L465 1125 L452 1124 L451 1119 L445 1115 L446 1107 L449 1106 L446 1102 L440 1101 L432 1106 L435 1107 L435 1111 L426 1113 L435 1115 L435 1119 L441 1123 L443 1137 L438 1138 L438 1146 L422 1122 L421 1110 L412 1104 L407 1093 L405 1098 L395 1093 Z M754 1145 L742 1156 L727 1159 L726 1170 L718 1179 L703 1178 L663 1162 L663 1159 L612 1164 L607 1160 L597 1159 L594 1152 L588 1153 L582 1146 Z M1036 1247 L1037 1251 L1040 1251 L1040 1257 L1035 1257 L1033 1263 L1006 1261 L980 1273 L963 1265 L957 1255 L951 1255 L944 1249 L929 1248 Z",
+  pagna: "M1580 700 L1591 703 L1591 713 L1583 714 L1584 724 L1591 732 L1589 743 L1593 746 L1592 755 L1599 761 L1606 760 L1607 757 L1622 756 L1628 759 L1628 764 L1636 766 L1642 758 L1642 752 L1651 747 L1652 741 L1665 735 L1681 741 L1691 739 L1696 742 L1702 737 L1716 739 L1722 732 L1738 729 L1748 734 L1756 732 L1764 739 L1765 749 L1762 757 L1767 760 L1767 770 L1757 777 L1761 785 L1769 786 L1776 791 L1779 798 L1796 796 L1808 799 L1818 792 L1823 784 L1828 784 L1835 788 L1837 797 L1843 800 L1847 810 L1860 823 L1861 834 L1856 842 L1859 861 L1857 865 L1848 868 L1849 873 L1845 881 L1842 881 L1840 888 L1834 892 L1835 900 L1829 911 L1839 922 L1856 919 L1867 921 L1869 925 L1867 931 L1870 933 L1870 946 L1867 947 L1870 948 L1870 1001 L1864 1006 L1865 1017 L1862 1022 L1869 1020 L1870 1028 L1865 1037 L1855 1042 L1856 1056 L1858 1061 L1862 1062 L1860 1079 L1866 1081 L1868 1086 L1863 1102 L1869 1106 L1870 1112 L1869 1142 L1857 1148 L1847 1168 L1829 1167 L1828 1179 L1819 1184 L1819 1189 L1814 1189 L1813 1201 L1803 1211 L1805 1222 L1802 1225 L1821 1230 L1824 1240 L1822 1244 L1809 1246 L1808 1249 L1770 1249 L1757 1250 L1756 1253 L1739 1253 L1735 1249 L1721 1251 L1707 1250 L1700 1246 L1679 1247 L1663 1242 L1631 1242 L1625 1239 L1623 1234 L1616 1233 L1616 1229 L1630 1221 L1642 1221 L1643 1216 L1647 1215 L1647 1207 L1632 1202 L1622 1209 L1612 1209 L1605 1207 L1601 1201 L1595 1201 L1595 1205 L1585 1212 L1591 1230 L1580 1240 L1582 1262 L1569 1266 L1569 1271 L1564 1272 L1563 1281 L1559 1283 L1559 1289 L1555 1289 L1554 1292 L1541 1291 L1543 1282 L1537 1280 L1536 1263 L1551 1256 L1549 1241 L1554 1236 L1562 1234 L1561 1217 L1569 1208 L1567 1191 L1571 1185 L1567 1182 L1568 1173 L1558 1172 L1528 1177 L1529 1184 L1524 1194 L1508 1200 L1505 1205 L1506 1218 L1501 1223 L1500 1237 L1494 1238 L1491 1245 L1478 1249 L1477 1255 L1444 1262 L1438 1273 L1428 1275 L1421 1281 L1408 1280 L1396 1269 L1387 1269 L1384 1265 L1369 1268 L1362 1263 L1362 1134 L1386 1110 L1393 1113 L1394 1120 L1411 1134 L1420 1131 L1429 1134 L1433 1131 L1445 1133 L1450 1130 L1451 1115 L1454 1113 L1451 1101 L1448 1101 L1443 1084 L1436 1073 L1434 1061 L1428 1053 L1415 1047 L1411 1041 L1413 1032 L1408 1025 L1405 1008 L1434 936 L1430 916 L1439 835 L1451 804 L1453 760 L1458 745 L1460 740 L1470 736 L1529 729 Z",
+  kain: "M986 56 L1003 57 L1004 63 L1009 67 L1024 67 L1031 74 L1043 72 L1054 77 L1066 73 L1079 74 L1080 70 L1086 69 L1088 65 L1098 65 L1105 69 L1131 67 L1161 73 L1161 68 L1168 71 L1170 59 L1174 57 L1253 57 L1257 59 L1257 66 L1249 77 L1233 78 L1231 83 L1225 83 L1210 93 L1195 92 L1186 81 L1178 83 L1172 77 L1168 77 L1167 85 L1161 87 L1153 97 L1152 103 L1140 103 L1136 97 L1127 93 L1083 93 L1080 102 L1073 104 L1072 119 L1055 119 L1055 114 L1049 112 L1049 123 L1041 123 L1041 127 L1063 128 L1063 145 L1059 145 L1059 161 L1056 161 L1055 147 L1041 147 L1041 155 L1035 155 L1035 147 L1024 145 L1023 129 L1008 129 L1008 107 L1011 105 L1006 106 L1006 97 L991 97 L991 93 L999 93 L999 90 L982 87 L976 82 L975 72 L981 65 L981 57 Z M1327 57 L1343 57 L1353 64 L1354 71 L1363 81 L1363 88 L1366 91 L1364 103 L1381 113 L1384 124 L1380 130 L1387 131 L1387 137 L1391 134 L1422 132 L1434 124 L1445 124 L1453 111 L1449 65 L1493 63 L1499 68 L1503 67 L1506 76 L1520 86 L1523 94 L1517 130 L1514 139 L1509 143 L1511 153 L1496 158 L1491 177 L1476 178 L1469 190 L1450 204 L1451 214 L1442 223 L1428 221 L1423 217 L1411 225 L1400 225 L1391 230 L1385 227 L1380 230 L1369 227 L1362 233 L1355 234 L1349 231 L1327 231 L1322 232 L1322 235 L1308 235 L1304 238 L1294 236 L1285 225 L1287 209 L1284 191 L1291 186 L1292 177 L1303 180 L1303 174 L1298 172 L1297 175 L1289 175 L1291 131 L1297 130 L1298 124 L1295 118 L1289 121 L1277 101 L1277 96 L1283 94 L1283 85 L1280 83 L1281 69 L1287 63 L1294 65 L1296 59 Z M1563 68 L1575 72 L1593 70 L1602 79 L1597 94 L1586 97 L1585 106 L1578 112 L1559 112 L1553 105 L1552 95 L1555 95 L1556 89 L1552 82 L1557 71 Z M1710 84 L1728 87 L1730 103 L1736 105 L1739 112 L1743 113 L1745 125 L1765 137 L1767 147 L1777 154 L1778 159 L1781 159 L1791 174 L1790 183 L1793 185 L1794 197 L1787 202 L1789 222 L1781 225 L1781 232 L1772 239 L1756 239 L1742 251 L1728 249 L1723 243 L1704 243 L1695 250 L1687 250 L1682 246 L1684 229 L1675 229 L1659 217 L1659 206 L1667 194 L1661 190 L1657 180 L1657 162 L1648 155 L1647 142 L1644 139 L1644 132 L1649 121 L1655 116 L1659 104 L1672 102 L1679 95 L1689 93 L1696 85 Z M1247 138 L1259 142 L1262 163 L1248 177 L1240 176 L1241 187 L1238 187 L1232 196 L1227 196 L1223 203 L1223 207 L1233 208 L1233 212 L1225 211 L1225 215 L1231 223 L1239 223 L1239 229 L1237 237 L1231 237 L1231 243 L1227 246 L1227 258 L1232 263 L1228 284 L1211 290 Z M1167 145 L1185 145 L1185 151 L1197 153 L1200 160 L1203 153 L1228 155 L1232 148 L1231 145 Z M1587 154 L1596 154 L1601 159 L1616 159 L1623 165 L1624 178 L1628 180 L1632 201 L1630 215 L1633 216 L1633 226 L1626 235 L1626 239 L1629 240 L1629 255 L1621 256 L1617 261 L1601 257 L1601 266 L1608 269 L1619 268 L1629 289 L1643 285 L1659 291 L1668 283 L1680 283 L1679 300 L1682 300 L1682 309 L1677 314 L1677 320 L1707 320 L1707 305 L1713 304 Z M1466 226 L1474 226 L1476 232 L1483 235 L1484 248 L1495 251 L1493 271 L1496 272 L1522 265 L1531 265 L1531 269 L1541 272 L1566 271 L1567 268 L1595 265 L1595 261 L1587 261 L1584 257 L1578 258 L1572 254 L1568 235 Z M1550 229 L1538 232 L1535 245 L1519 242 L1514 231 Z M1321 252 L1326 252 L1337 260 L1351 257 L1355 253 L1366 254 L1372 263 L1380 263 L1389 270 L1394 266 L1395 270 L1414 274 L1429 272 L1433 267 L1428 252 Z M1735 283 L1749 286 L1755 294 L1756 308 L1761 310 L1772 324 L1772 334 L1768 339 L1771 349 L1766 355 L1767 380 L1761 389 L1761 394 L1766 397 L1765 405 L1758 414 L1743 410 L1744 416 L1738 420 L1740 426 L1736 428 L1731 439 L1733 447 L1745 453 L1744 465 L1729 463 L1715 457 L1697 463 L1684 460 L1683 451 L1687 449 L1679 443 L1681 433 L1674 412 L1675 402 L1669 395 L1670 385 L1654 372 L1651 375 L1643 375 L1630 357 L1605 355 L1592 350 L1589 344 L1575 345 L1563 350 L1556 349 L1550 355 L1550 362 L1545 364 L1540 372 L1533 372 L1524 385 L1510 386 L1501 382 L1498 386 L1493 386 L1493 380 L1497 377 L1491 373 L1479 375 L1482 366 L1475 354 L1467 353 L1465 349 L1461 351 L1461 355 L1454 354 L1455 361 L1450 367 L1454 399 L1463 398 L1463 383 L1467 383 L1467 399 L1481 399 L1481 415 L1493 415 L1493 427 L1489 429 L1489 437 L1473 444 L1473 453 L1478 453 L1478 456 L1493 453 L1496 448 L1495 438 L1501 433 L1500 422 L1506 419 L1510 412 L1520 412 L1532 403 L1539 404 L1559 398 L1567 393 L1567 390 L1582 387 L1587 383 L1600 387 L1601 398 L1611 406 L1612 413 L1621 422 L1621 431 L1629 437 L1629 457 L1623 461 L1624 471 L1621 475 L1624 490 L1629 493 L1629 499 L1633 504 L1641 506 L1642 522 L1651 527 L1653 534 L1653 539 L1647 543 L1647 550 L1637 555 L1637 572 L1633 579 L1621 583 L1619 592 L1609 600 L1593 602 L1590 620 L1583 622 L1579 629 L1571 630 L1568 625 L1560 624 L1557 616 L1541 614 L1535 607 L1527 612 L1522 624 L1527 642 L1511 658 L1494 656 L1487 644 L1479 640 L1477 633 L1471 630 L1471 620 L1474 620 L1474 617 L1470 618 L1470 621 L1461 617 L1447 617 L1446 611 L1440 613 L1431 607 L1422 591 L1419 569 L1411 568 L1408 563 L1410 549 L1407 545 L1398 545 L1391 538 L1392 529 L1389 536 L1383 532 L1378 533 L1373 539 L1366 540 L1363 537 L1363 528 L1358 523 L1358 511 L1377 511 L1381 521 L1386 518 L1385 513 L1392 502 L1390 477 L1403 474 L1401 470 L1406 470 L1392 467 L1392 463 L1397 463 L1399 453 L1407 452 L1407 448 L1425 447 L1430 447 L1431 453 L1438 453 L1440 447 L1447 447 L1447 431 L1464 431 L1465 420 L1479 421 L1481 417 L1456 417 L1455 406 L1448 406 L1443 413 L1430 416 L1428 425 L1419 431 L1413 431 L1403 426 L1400 421 L1384 423 L1380 418 L1369 417 L1366 406 L1359 406 L1357 399 L1352 395 L1344 395 L1337 384 L1312 384 L1307 389 L1284 389 L1274 384 L1269 369 L1263 367 L1262 357 L1255 352 L1256 340 L1249 333 L1247 324 L1247 313 L1252 309 L1250 300 L1260 284 Z M1212 290 L1214 314 L1211 315 L1211 319 L1200 322 L1186 321 L1185 327 L1176 332 L1142 322 L1142 311 L1128 312 L1125 317 L1105 310 L1105 290 Z M1846 315 L1861 315 L1867 319 L1869 325 L1869 390 L1862 394 L1862 398 L1859 398 L1855 405 L1847 405 L1837 418 L1829 421 L1815 416 L1797 416 L1795 400 L1803 392 L1794 383 L1794 372 L1790 369 L1791 360 L1795 357 L1797 348 L1805 341 L1808 330 L1832 324 Z M1227 407 L1249 422 L1251 437 L1244 447 L1246 455 L1243 454 L1222 412 L1222 409 Z M1292 444 L1298 444 L1303 448 L1313 447 L1327 457 L1329 467 L1337 469 L1334 483 L1336 505 L1331 512 L1326 511 L1327 504 L1323 509 L1304 492 L1256 481 L1247 463 L1248 459 L1251 459 L1253 464 L1259 457 L1276 455 L1280 449 Z M1788 464 L1809 466 L1814 477 L1823 480 L1825 485 L1834 485 L1835 481 L1839 480 L1859 483 L1865 487 L1867 493 L1870 493 L1870 569 L1867 571 L1869 583 L1865 587 L1865 592 L1851 598 L1842 619 L1844 627 L1849 627 L1855 619 L1866 621 L1869 626 L1870 642 L1867 647 L1852 646 L1848 650 L1847 672 L1837 681 L1837 697 L1834 701 L1819 706 L1816 714 L1808 720 L1791 721 L1787 727 L1775 727 L1765 720 L1764 699 L1767 695 L1775 693 L1809 689 L1812 682 L1821 676 L1817 664 L1818 658 L1823 655 L1823 644 L1819 641 L1823 633 L1821 624 L1809 624 L1800 631 L1784 633 L1776 628 L1771 628 L1771 632 L1754 632 L1744 622 L1739 622 L1729 631 L1719 630 L1717 633 L1708 634 L1703 627 L1696 626 L1691 616 L1684 616 L1677 611 L1678 605 L1673 603 L1669 596 L1668 587 L1662 582 L1661 575 L1664 568 L1663 559 L1672 551 L1681 549 L1686 551 L1686 554 L1695 554 L1696 546 L1699 546 L1696 541 L1683 541 L1680 537 L1683 528 L1694 527 L1694 521 L1698 518 L1691 513 L1685 513 L1680 498 L1675 494 L1676 480 L1685 476 L1696 478 L1705 473 L1713 473 L1724 480 L1723 491 L1728 494 L1728 502 L1731 505 L1738 507 L1740 504 L1747 504 L1753 507 L1772 489 L1775 475 L1782 473 Z M1422 640 L1441 644 L1444 660 L1449 663 L1451 672 L1455 674 L1501 677 L1506 687 L1509 682 L1516 682 L1531 687 L1535 694 L1540 692 L1546 697 L1585 693 L1585 701 L1580 700 L1529 729 L1470 736 L1459 740 L1430 710 L1392 685 L1407 672 L1405 658 L1414 644 Z",
+  ural: "M94 56 L225 56 L229 78 L224 89 L229 93 L232 105 L238 109 L242 118 L263 124 L269 123 L269 127 L271 123 L275 123 L279 131 L283 131 L283 137 L292 137 L292 130 L295 128 L305 129 L313 125 L322 126 L325 133 L333 133 L341 142 L341 157 L345 166 L354 172 L352 191 L359 196 L360 205 L367 215 L365 230 L357 236 L358 248 L355 256 L345 261 L337 273 L323 275 L313 269 L311 275 L300 283 L282 281 L271 289 L261 288 L253 295 L245 293 L241 300 L236 300 L232 305 L207 305 L199 301 L199 304 L187 306 L186 309 L158 306 L156 298 L151 293 L149 281 L145 281 L145 275 L138 273 L135 267 L135 259 L149 255 L149 251 L143 251 L143 241 L137 241 L135 258 Z M686 56 L716 56 L719 68 L721 58 L729 57 L734 61 L736 57 L745 57 L747 61 L747 57 L753 56 L763 59 L785 56 L821 57 L825 62 L866 60 L872 63 L875 80 L868 90 L868 102 L861 112 L850 113 L851 144 L832 150 L832 164 L827 174 L828 192 L822 200 L811 206 L809 214 L813 222 L819 225 L825 225 L829 229 L842 229 L849 233 L863 227 L864 223 L869 223 L867 207 L875 197 L881 197 L882 207 L895 207 L895 194 L889 193 L889 187 L895 179 L903 177 L903 171 L907 167 L932 165 L938 171 L950 175 L951 179 L961 186 L957 191 L967 199 L967 207 L971 207 L975 220 L972 222 L972 230 L954 241 L955 256 L949 259 L947 281 L936 290 L937 299 L929 309 L916 309 L905 305 L897 314 L887 312 L878 318 L870 316 L866 320 L857 319 L850 324 L847 331 L835 332 L810 321 L801 299 L798 299 L791 321 L776 327 L773 318 L763 310 L763 289 L756 289 L756 282 L752 277 L751 237 L758 231 L756 221 L765 217 L759 210 L754 213 L733 210 L731 213 L716 215 L712 226 L715 231 L712 245 L717 259 L717 272 L712 277 L713 289 L703 298 L700 298 L700 293 L704 290 L697 285 L690 286 L687 290 L691 292 L691 299 L699 299 L697 313 L688 319 L672 314 L670 320 L643 326 L641 333 L630 333 L626 329 L615 328 L613 301 L596 293 L594 289 L582 290 L571 298 L571 302 L587 319 L591 327 L591 336 L575 348 L565 346 L560 351 L553 351 L550 348 L541 352 L523 351 L490 338 L482 340 L478 336 L471 339 L464 337 L456 326 L452 326 L445 334 L435 335 L431 330 L420 332 L413 329 L404 316 L382 315 L378 312 L375 300 L365 295 L365 287 L359 275 L361 268 L376 257 L378 247 L382 247 L384 243 L404 245 L413 239 L455 245 L463 240 L464 235 L475 231 L480 217 L490 212 L487 180 L496 146 L487 138 L487 127 L495 119 L495 112 L493 103 L489 101 L489 91 L485 89 L480 77 L480 67 L491 62 L544 63 L549 62 L551 57 L571 59 L569 78 L563 84 L563 89 L537 105 L529 115 L527 127 L523 131 L528 134 L529 139 L551 146 L560 142 L563 133 L576 133 L583 143 L586 143 L591 134 L605 129 L602 114 L605 104 L600 101 L600 92 L610 86 L607 74 L614 63 L619 63 L619 59 Z M374 68 L399 69 L408 81 L403 98 L412 109 L426 108 L431 114 L439 114 L453 128 L463 153 L464 164 L460 170 L464 172 L464 177 L461 182 L449 183 L448 193 L440 198 L430 196 L428 200 L422 200 L414 197 L412 193 L399 192 L399 184 L393 187 L391 183 L396 171 L394 165 L381 172 L375 172 L371 168 L372 154 L366 144 L368 134 L357 127 L357 120 L351 116 L352 107 L350 102 L346 101 L345 93 L351 90 L352 85 L358 80 L364 80 Z M313 302 L322 306 L331 305 L337 313 L353 316 L360 323 L364 333 L384 334 L394 341 L394 344 L330 406 L304 413 L296 413 L289 408 L273 411 L248 426 L228 417 L222 418 L222 415 L215 413 L210 407 L211 402 L200 395 L199 388 L202 376 L208 371 L209 364 L214 359 L214 351 L222 350 L223 346 L228 345 L244 345 L246 350 L263 350 L264 335 L271 334 L271 368 L276 368 L276 345 L279 345 L289 366 L295 368 L296 336 L291 336 L291 354 L286 354 L281 341 L287 341 L287 338 L281 337 L281 331 L299 328 L305 316 L305 307 Z",
+  stdenis: "M1083 260 L1088 260 L1092 266 L1099 265 L1103 269 L1105 265 L1105 310 L1129 318 L1129 321 L1121 323 L1115 323 L1112 319 L1107 323 L1107 335 L1101 339 L1104 350 L1101 377 L1109 379 L1117 388 L1120 406 L1138 406 L1142 410 L1156 407 L1161 411 L1170 409 L1175 413 L1182 411 L1184 407 L1195 407 L1196 411 L1200 408 L1222 410 L1244 454 L1242 462 L1247 461 L1257 482 L1304 492 L1324 509 L1323 513 L1335 514 L1335 520 L1339 514 L1344 517 L1344 511 L1358 511 L1358 523 L1363 528 L1363 537 L1367 540 L1366 546 L1373 560 L1373 573 L1381 582 L1382 588 L1381 597 L1373 605 L1373 609 L1376 610 L1374 626 L1357 634 L1355 646 L1322 655 L1221 709 L1185 714 L1138 714 L1098 708 L1091 719 L1088 719 L1022 707 L996 707 L921 720 L903 730 L871 780 L866 783 L841 768 L752 731 L640 709 L619 701 L549 685 L504 664 L479 639 L479 609 L495 607 L499 587 L510 583 L510 580 L495 579 L496 569 L506 569 L507 565 L510 565 L516 576 L529 580 L536 577 L539 568 L546 562 L549 551 L555 545 L576 543 L576 547 L571 547 L571 551 L579 551 L581 561 L593 561 L591 567 L599 569 L605 583 L616 582 L620 575 L631 572 L634 564 L640 559 L641 546 L639 540 L628 533 L630 511 L633 507 L628 491 L634 473 L643 469 L663 471 L665 466 L671 463 L680 465 L681 473 L690 473 L690 466 L693 463 L683 458 L683 450 L689 447 L699 433 L715 433 L720 427 L746 426 L750 430 L758 429 L765 435 L767 443 L779 443 L786 447 L788 455 L797 455 L814 466 L826 461 L833 453 L849 457 L854 452 L866 451 L874 440 L892 426 L891 421 L885 421 L875 414 L867 400 L858 398 L858 391 L864 387 L867 375 L875 374 L877 369 L888 370 L894 364 L903 366 L906 372 L914 373 L927 368 L937 339 L945 332 L960 331 L975 319 L975 314 L988 311 L990 303 L1004 290 L1013 290 L1016 283 L1022 283 L1037 273 L1047 273 L1052 264 L1059 263 L1069 270 L1075 261 Z M798 299 L801 299 L810 321 L837 334 L806 345 L793 345 L793 339 L784 341 L783 333 L779 333 L776 327 L791 321 Z M394 343 L396 347 L414 345 L418 350 L432 353 L436 369 L432 372 L433 382 L429 385 L429 393 L424 395 L417 410 L403 411 L393 408 L391 415 L384 420 L361 421 L357 428 L364 436 L374 439 L379 447 L393 448 L395 451 L402 448 L401 465 L406 468 L409 467 L409 449 L417 445 L433 447 L436 431 L441 430 L443 425 L455 421 L465 423 L469 405 L480 398 L497 398 L503 383 L527 383 L533 373 L540 368 L553 368 L560 372 L565 380 L564 396 L560 402 L544 402 L533 396 L533 400 L527 401 L521 411 L499 413 L500 421 L497 427 L474 434 L473 444 L464 454 L445 456 L439 475 L434 476 L432 480 L417 479 L417 483 L422 486 L433 526 L443 534 L440 544 L442 554 L468 560 L468 568 L465 571 L449 570 L411 516 L405 499 L385 496 L343 448 L343 416 L329 408 Z M583 373 L598 378 L604 390 L624 390 L631 399 L630 416 L623 421 L617 421 L597 405 L575 404 L575 401 L569 401 L569 383 L575 374 Z",
+  atlantis: "M64 343 L68 343 L74 351 L74 363 L89 363 L102 377 L103 386 L120 387 L128 394 L131 400 L131 416 L145 427 L146 443 L150 447 L161 448 L166 455 L173 453 L176 447 L191 446 L197 435 L213 431 L224 421 L224 417 L248 426 L273 411 L287 408 L296 413 L304 413 L329 406 L341 414 L343 448 L382 490 L385 504 L393 509 L393 515 L401 522 L398 534 L402 538 L402 549 L416 552 L419 548 L415 524 L411 521 L412 516 L451 571 L437 579 L435 603 L433 609 L430 609 L428 623 L423 628 L417 650 L423 655 L433 650 L450 652 L453 654 L454 666 L459 668 L463 662 L473 661 L474 657 L487 653 L488 649 L503 664 L490 673 L469 695 L462 703 L461 711 L427 741 L426 737 L423 737 L423 731 L416 730 L413 726 L387 725 L377 721 L355 726 L352 730 L336 727 L334 724 L304 727 L304 730 L298 732 L297 739 L304 745 L315 745 L315 749 L327 751 L331 767 L335 767 L337 783 L343 787 L343 791 L337 791 L341 795 L252 807 L245 812 L231 835 L224 835 L223 817 L207 817 L207 813 L183 809 L181 803 L163 805 L149 801 L151 821 L145 823 L144 833 L139 832 L139 829 L135 833 L131 833 L131 829 L125 829 L125 833 L121 833 L119 839 L113 839 L113 843 L97 843 L97 848 L93 848 L91 843 L87 843 L87 839 L81 837 L81 831 L83 815 L99 813 L101 795 L97 795 L97 791 L111 789 L111 785 L118 783 L133 782 L133 775 L137 775 L137 761 L145 761 L145 765 L147 761 L155 759 L169 761 L169 736 L183 735 L183 731 L176 727 L105 727 L103 721 L81 723 L81 727 L57 724 L55 705 L71 713 L71 717 L107 715 L110 695 L113 695 L107 681 L107 656 L111 655 L113 649 L126 653 L152 651 L147 635 L143 632 L142 625 L139 625 L127 575 L113 574 L96 568 L97 581 L96 584 L92 583 L91 593 L65 593 L65 600 L61 605 L57 605 L57 599 L54 599 L54 583 L66 586 L69 568 L75 569 L78 586 L85 586 L91 556 L86 554 L84 574 L83 578 L80 578 L75 555 L70 554 L65 578 L62 578 L58 558 L61 542 L64 542 L66 547 L69 547 L69 544 L77 544 L97 549 L98 559 L103 561 L128 559 L133 537 L139 526 L141 507 L147 505 L145 496 L149 488 L149 485 L136 481 L132 474 L132 460 L135 454 L118 453 L111 440 L111 433 L96 433 L94 423 L87 423 L85 402 L70 402 L63 393 L65 379 L55 381 L54 366 L65 358 L65 352 L61 349 Z M266 461 L258 463 L249 471 L242 471 L235 480 L226 484 L226 488 L233 491 L236 483 L245 480 L259 481 L267 486 L274 478 L275 466 L271 461 Z M169 502 L160 506 L156 529 L149 530 L149 548 L154 553 L168 552 L175 521 L181 510 L180 506 Z M198 513 L193 528 L189 529 L185 545 L188 550 L205 547 L207 535 L213 524 L212 520 L203 519 L201 513 Z M417 572 L401 574 L403 579 L397 593 L396 612 L388 618 L379 641 L384 647 L391 646 L396 640 L403 638 L405 625 L410 622 L421 591 L423 574 Z M158 578 L153 582 L157 592 L152 595 L156 600 L161 622 L167 623 L167 630 L174 639 L177 649 L191 649 L195 641 L181 624 L178 609 L171 608 L173 603 L167 593 L167 578 Z M369 578 L354 604 L357 622 L365 627 L372 622 L371 616 L377 600 L383 595 L381 581 Z M239 631 L221 641 L224 648 L236 648 L251 654 L267 648 L261 641 L251 641 L248 632 L241 635 Z M329 632 L314 644 L303 641 L298 643 L296 648 L308 655 L316 655 L331 649 L343 649 L344 638 Z",
+  salem: "M67 867 L77 867 L77 879 L79 875 L87 875 L87 879 L91 879 L91 896 L95 896 L95 901 L89 903 L87 909 L67 910 L59 901 L59 895 L62 895 L63 890 L59 889 L59 880 L62 879 L62 874 L65 874 L65 879 L67 878 Z M208 1006 L218 1007 L222 1012 L240 1007 L263 1007 L265 1013 L273 1015 L305 1017 L305 1025 L299 1025 L299 1029 L293 1035 L285 1035 L279 1030 L278 1036 L315 1061 L315 1067 L311 1072 L318 1072 L318 1076 L324 1078 L320 1083 L332 1084 L332 1115 L336 1115 L337 1109 L361 1105 L360 1071 L367 1072 L403 1098 L400 1105 L395 1105 L397 1111 L400 1107 L405 1107 L411 1113 L422 1114 L422 1122 L438 1146 L438 1163 L437 1169 L434 1170 L435 1200 L430 1196 L429 1200 L411 1202 L411 1207 L406 1212 L390 1213 L386 1224 L379 1227 L373 1235 L375 1246 L385 1257 L393 1278 L401 1286 L400 1292 L366 1292 L362 1287 L337 1287 L337 1290 L325 1291 L317 1289 L317 1292 L208 1291 L208 1288 L199 1287 L150 1287 L139 1292 L63 1291 L57 1287 L56 1278 L59 1274 L55 1273 L55 1204 L60 1203 L63 1208 Z",
+  echo: "M646 1161 L651 1162 L651 1169 L653 1166 L676 1166 L701 1177 L693 1179 L689 1185 L677 1183 L670 1187 L662 1182 L653 1182 L647 1176 L633 1178 L628 1172 L623 1172 L613 1164 Z M576 1166 L591 1167 L606 1175 L617 1175 L621 1179 L619 1184 L629 1185 L640 1193 L641 1199 L647 1199 L653 1215 L657 1215 L668 1225 L683 1221 L688 1225 L689 1231 L703 1231 L705 1227 L723 1225 L729 1220 L759 1221 L773 1215 L773 1207 L789 1208 L791 1214 L807 1215 L807 1236 L817 1241 L817 1251 L827 1249 L833 1253 L833 1257 L848 1259 L849 1262 L857 1264 L858 1269 L865 1271 L864 1281 L860 1282 L861 1289 L858 1292 L832 1293 L828 1293 L827 1289 L818 1292 L783 1293 L774 1293 L771 1289 L766 1293 L723 1290 L720 1293 L646 1293 L642 1288 L641 1293 L638 1293 L637 1286 L630 1291 L630 1287 L625 1284 L618 1282 L617 1288 L614 1288 L614 1282 L610 1282 L609 1286 L602 1283 L596 1292 L509 1293 L497 1290 L492 1292 L490 1289 L487 1292 L461 1292 L458 1283 L456 1292 L450 1292 L447 1272 L453 1267 L452 1258 L456 1242 L464 1231 L468 1230 L471 1212 L475 1203 L479 1202 L480 1194 L501 1183 L504 1176 L509 1177 L520 1170 L538 1171 Z M667 1249 L666 1252 L660 1252 L660 1280 L668 1272 L674 1255 L674 1249 Z",
+  mani: "M535 825 L591 870 L581 931 L490 951 L410 916 L405 835 Z",
+  nightcity_s: "M430 960 L561 990 L561 1051 L441 1091 L364 1072 L366 1067 L359 1067 L359 1057 L355 1051 L347 1051 L345 1057 L332 1057 L325 1039 L334 1039 L336 1031 L341 1031 L343 1035 L352 1035 L353 1039 L363 1039 L365 1045 L367 1039 L373 1039 L373 1043 L377 1045 L381 1039 L377 1024 L373 1019 L361 1019 L357 1016 L327 1015 L328 1011 L323 1008 L293 1007 L291 1003 L300 985 Z M285 1015 L301 1015 L305 1017 L305 1025 L299 1025 L299 1029 L296 1030 Z",
+  valrig: "M1350 646 L1356 646 L1356 652 L1352 656 L1356 665 L1355 676 L1361 679 L1364 687 L1373 689 L1380 685 L1395 686 L1430 710 L1460 740 L1453 760 L1451 804 L1439 835 L1430 916 L1434 936 L1408 1004 L1404 1011 L1394 995 L1387 995 L1385 1000 L1372 1002 L1363 1001 L1359 995 L1354 996 L1358 1001 L1356 1026 L1340 1040 L1343 1044 L1344 1060 L1335 1072 L1338 1080 L1346 1084 L1351 1093 L1363 1094 L1367 1101 L1376 1103 L1377 1108 L1386 1110 L1362 1134 L1362 1264 L1356 1267 L1340 1265 L1329 1255 L1310 1249 L1308 1245 L1302 1245 L1296 1238 L1280 1239 L1279 1233 L1286 1233 L1286 1228 L1290 1225 L1283 1219 L1277 1220 L1274 1224 L1277 1230 L1268 1229 L1258 1235 L1251 1235 L1247 1231 L1229 1232 L1217 1224 L1207 1228 L1201 1236 L1183 1234 L1176 1241 L1163 1243 L1161 1249 L1155 1253 L1135 1253 L1132 1260 L1117 1263 L1116 1159 L1106 1080 L1096 1063 L1102 1049 L1113 1055 L1113 1063 L1119 1063 L1119 1059 L1123 1059 L1125 1055 L1155 1055 L1153 1049 L1165 1043 L1168 1035 L1183 1035 L1193 1029 L1200 1007 L1199 994 L1195 992 L1195 976 L1198 975 L1199 969 L1198 956 L1186 948 L1175 953 L1167 951 L1153 959 L1147 959 L1135 952 L1120 953 L1119 940 L1113 935 L1110 926 L1099 924 L1087 917 L1079 917 L1076 908 L1073 907 L1076 896 L1076 887 L1073 886 L1075 880 L1067 880 L1066 885 L1061 887 L1055 897 L1058 906 L1058 927 L1050 936 L1051 946 L1047 957 L1042 959 L1039 966 L1040 973 L1032 997 L1045 1007 L1046 1027 L1049 1030 L1055 1032 L1059 1028 L1081 1029 L1090 1034 L1099 1049 L1031 1049 L1020 1036 L1004 1005 L966 948 L943 906 L917 877 L918 874 L906 858 L905 849 L889 817 L868 782 L903 730 L921 720 L996 707 L1022 707 L1088 719 L1091 719 L1098 708 L1138 714 L1185 714 L1221 709 L1322 655 Z",
+};
+const STORE_KEY = "jiangfa_atlas_v1";
+let toastTimer = null;
+let tipRegion = null;
+
+function escHTML(s){
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];
+  });
+}
+
+function highlightText(text){
+  const safe = escHTML(text);
+  if (!query) return safe;
+  const q = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return safe.replace(new RegExp("(" + q + ")", "ig"), "<mark>$1</mark>");
+}
+
+function showToast(msg){
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+}
+
+/* ---------- 地图渲染 ---------- */
+function syncYearChrome(){
+  const y = +yearInput.value;
+  yearLabel.textContent = YEARS[y];
+  yearInput.setAttribute("aria-valuetext", YEARS[y]);
+  var selR = REGION_BY_ID.get(current) || null;
+  var lvl = 0;
+  if (selR) { lvl = rainAt(selR, y); }
+  else { var sum = 0; for (var si = 0; si < REGIONS.length; si++) { sum += rainAt(REGIONS[si], y); } lvl = Math.round(sum / REGIONS.length); }
+  document.querySelectorAll(".legend span[data-lvl]").forEach(function(el){
+    el.classList.toggle("on", +el.dataset.lvl === lvl);
+  });
+  var note = document.getElementById("lvlNote");
+  if (note) note.textContent = (selR ? selR.name : "玛门均值") + " · " + LVL[lvl];
+  document.documentElement.style.setProperty("--rain", String((lvl || 0) / 4));
+  document.querySelectorAll(".yearmark").forEach(function(el){
+    const on = +el.dataset.y === y;
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+function updateYear(){
+  syncYearChrome();
+  scheduleSave();
+}
+
+let mapReady = false, hotspotsG = null, selectionG = null;
+
+function buildMapOnce(){
+  if (mapReady) return;
+  cam.innerHTML = '<image class="mapimg" href="' + MAP_IMAGE + '" x="0" y="0" width="' + MAP_W + '" height="' + MAP_H + '" preserveAspectRatio="xMidYMid meet"/>'
+    + '<g id="hotspots"></g><g id="selection" aria-hidden="true"></g>';
+  hotspotsG = cam.querySelector("#hotspots");
+  selectionG = cam.querySelector("#selection");
+  REGIONS.forEach(function(r){
+    const hs = HOTSPOTS[r.id];
+    const bd = BOUNDS[r.id];
+    if (!hs || !bd) return;
+    const el = document.createElementNS(NS, "path");
+    el.setAttribute("class", "hotspot");
+    el.setAttribute("data-id", r.id);
+    el.setAttribute("d", bd);
+    el.setAttribute("fill-rule", "evenodd");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", escHTML(r.name + "，" + r.kind));
+    el.addEventListener("click", function(e){ e.stopPropagation(); selectRegion(r.id); });
+    el.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectRegion(r.id); }
+    });
+    el.addEventListener("mousemove", function(e){ hover(e, r); });
+    el.addEventListener("mouseleave", function(){ tip.classList.remove("on"); });
+    hotspotsG.appendChild(el);
+  });
+  mapReady = true;
+}
+
+function render(){
+  syncYearChrome();
+  buildMapOnce();
+  hotspotsG.querySelectorAll(".hotspot").forEach(function(el){
+    el.classList.toggle("on", el.dataset.id === current);
+  });
+  if (current && BOUNDS[current]) {
+    selectionG.innerHTML = '<path class="country-core" d="' + BOUNDS[current] + '" fill-rule="evenodd"/>';
+  } else {
+    selectionG.innerHTML = "";
+  }
+  applyCam();
+}
+
+function dimmed(r){
+  if (filterKind !== "全部" && r.kind !== filterKind) return true;
+  if (filterBiz !== "全部" && r.bizg !== filterBiz) return true;
+  if (!query) return false;
+  const hay = (r.name + r.kind + (r.biz||"") + (r.bizg||"") + r.one + (r.payer||"")).toLowerCase();
+  return hay.indexOf(query) < 0;
+}
+
+function hover(e, r){
+  if (tipRegion !== r.id) {
+    tipRegion = r.id;
+    const flagSvg = (r.flag && FLAGS[r.flag])
+      ? FLAGS[r.flag]
+      : '<svg viewBox="0 0 26 16"><rect width="26" height="16" fill="' + flagColor(r) + '"/></svg>';
+    tip.innerHTML = '<span class="tipf">' + flagSvg + '</span>'
+      + '<span class="tipn">' + r.name + '</span>'
+      + '<span class="tipk">' + r.kind + '</span>';
+  }
+  const box = document.getElementById("stage").getBoundingClientRect();
+  let x = e.clientX - box.left;
+  if (x < 90) x = 90;
+  if (x > box.width - 90) x = box.width - 90;
+  tip.style.left = x + "px";
+  tip.style.top  = (e.clientY - box.top) + "px";
+  tip.classList.add("on");
+}
+
+/* ---------- 缩放 / 平移 ---------- */
+let k = 1, tx = 0, ty = 0, drag = null;
+
+function applyCam(){
+  cam.setAttribute("transform", "translate(" + tx + "," + ty + ") scale(" + k + ")");
+  var len = 125 * k;
+  var sb = document.getElementById("sbLine"); if (sb) sb.setAttribute("x2", len.toFixed(1));
+  var t2 = document.getElementById("sbT2"); if (t2) { t2.setAttribute("x1", len.toFixed(1)); t2.setAttribute("x2", len.toFixed(1)); }
+  var lb = document.getElementById("sbLabel"); if (lb) lb.setAttribute("x", len.toFixed(1));
+}
+
+function zoomAt(f, cx, cy){
+  const nk = Math.min(3.2, Math.max(0.85, k * f));
+  const ratio = nk / k;
+  tx = cx - (cx - tx) * ratio;
+  ty = cy - (cy - ty) * ratio;
+  k = nk;
+  applyCam();
+}
+
+svg.addEventListener("wheel", e => {
+  e.preventDefault();
+  const b = svg.getBoundingClientRect();
+  const cx = (e.clientX - b.left) / b.width * MAP_W;
+  const cy = (e.clientY - b.top) / b.height * MAP_H;
+  zoomAt(e.deltaY < 0 ? 1.12 : 1/1.12, cx, cy);
+  scheduleSave();
+}, {passive:false});
+
+const pointers = new Map();
+let pinch = null;
+function viewBoxPoint(e){
+  const b = svg.getBoundingClientRect();
+  return {x: (e.clientX - b.left) / b.width * MAP_W, y: (e.clientY - b.top) / b.height * MAP_H};
+}
+function startPinch(){
+  const pts = Array.from(pointers.values());
+  if (pts.length < 2) return;
+  const mid = viewBoxPoint({clientX: (pts[0].x + pts[1].x) / 2, clientY: (pts[0].y + pts[1].y) / 2});
+  pinch = {dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), k: k, tx: tx, ty: ty, midX: mid.x, midY: mid.y};
+}
+svg.addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (pointers.size === 1) {
+    drag = {id: e.pointerId, x: e.clientX, y: e.clientY, tx: tx, ty: ty};
+    svg.classList.add("dragging");
+  } else if (pointers.size === 2) {
+    drag = null;
+    startPinch();
+  }
+});
+window.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (pointers.size >= 2 && pinch) {
+    const pts = Array.from(pointers.values()).slice(0, 2);
+    const mid = viewBoxPoint({clientX: (pts[0].x + pts[1].x) / 2, clientY: (pts[0].y + pts[1].y) / 2});
+    const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    const ratio = Math.min(3.2, Math.max(0.85, pinch.k * dist / (pinch.dist || 1))) / pinch.k;
+    k = pinch.k * ratio;
+    tx = mid.x - ratio * (pinch.midX - pinch.tx);
+    ty = mid.y - ratio * (pinch.midY - pinch.ty);
+    applyCam();
+    return;
+  }
+  if (drag && e.pointerId === drag.id) {
+    const b = svg.getBoundingClientRect();
+    tx = drag.tx + (e.clientX - drag.x) / b.width * MAP_W;
+    ty = drag.ty + (e.clientY - drag.y) / b.height * MAP_H;
+    applyCam();
+  }
+});
+function endPointer(e){
+  if (!pointers.has(e.pointerId)) return;
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinch = null;
+  if (pointers.size === 1) {
+    const rest = Array.from(pointers.entries())[0];
+    drag = {id: rest[0], x: rest[1].x, y: rest[1].y, tx: tx, ty: ty};
+  } else if (pointers.size === 0) {
+    drag = null;
+    svg.classList.remove("dragging");
+    scheduleSave();
+  }
+}
+window.addEventListener("pointerup", endPointer);
+window.addEventListener("pointercancel", endPointer);
+
+document.getElementById("zin").onclick  = () => { zoomAt(1.25, MAP_W / 2, MAP_H / 2); scheduleSave(); };
+document.getElementById("zout").onclick = () => { zoomAt(1/1.25, MAP_W / 2, MAP_H / 2); scheduleSave(); };
+document.getElementById("zrst").onclick = () => { k = 1; tx = 0; ty = 0; applyCam(); scheduleSave(); };
+/* ---------- 索引 ---------- */
+function buildIndex(){
+  chips.innerHTML = "";
+  const row = (label, list, cur, set) => {
+    const h = document.createElement("div");
+    h.className = "chiprow";
+    const cl = document.createElement("span");
+    cl.className = "cl"; cl.textContent = label;
+    h.appendChild(cl);
+    list.forEach(v => {
+      const b = document.createElement("button");
+      b.className = "chip" + (v === cur ? " on" : "");
+      b.textContent = v;
+      b.onclick = () => { set(v); buildIndex(); render(); scheduleSave(); };
+      h.appendChild(b);
+    });
+    chips.appendChild(h);
+  };
+  row("类型", ["全部", ...new Set(REGIONS.map(r => r.kind))], filterKind, v => filterKind = v);
+  row("主营", ["全部", ...new Set(REGIONS.map(r => r.bizg))], filterBiz, v => filterBiz = v);
+
+  list.innerHTML = "";
+  const shown = REGIONS.filter(r => !dimmed(r));
+  if (searchMeta) {
+    searchMeta.textContent = query
+      ? "匹配 " + shown.length + " / " + REGIONS.length + " 个地区 · " + query
+      : "共 " + REGIONS.length + " 个地区 · 可搜国家、城市与档案关键词";
+  }
+  if (searchClear) searchClear.hidden = !query;
+  if (!shown.length) {
+    list.innerHTML = '<div class="none">没有匹配的地块。<br>试试别的关键词，或按「清除」看全部。</div>';
+    return;
+  }
+
+  const order = ["国家", "地区", "城市", "组织", "特殊"];
+  order.forEach(kd => {
+    const group = shown.filter(r => r.kind === kd);
+    if (!group.length) return;
+    const h = document.createElement("div");
+    h.className = "grp";
+    h.textContent = kd + " · " + group.length;
+    list.appendChild(h);
+    group.forEach(r => {
+      const b = document.createElement("button");
+      b.className = "item" + (current === r.id ? " on" : "");
+      b.dataset.id = r.id;
+      b.setAttribute("aria-current", current === r.id ? "true" : "false");
+      b.innerHTML = '<span class="dot2" style="background:' + (KIND_COLOR[r.kind] || "#888") + '"></span>'
+                  + '<span class="nm">' + highlightText(r.name) + '</span>'
+                  + '<span class="kd">' + escHTML(r.biz || "") + '</span>';
+      b.onclick = () => selectRegion(r.id);
+      list.appendChild(b);
+    });
+  });
+}
+
+function markIndex(){
+  list.querySelectorAll(".item").forEach(el => {
+    const on = el.dataset.id === current;
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-current", on ? "true" : "false");
+  });
+}
+
+search.addEventListener("input", () => {
+  query = search.value.trim().toLowerCase();
+  buildIndex();
+  render();
+});
+searchClear.addEventListener("click", () => {
+  search.value = ""; query = ""; search.focus(); buildIndex(); render();
+});
+search.addEventListener("keydown", function(e){
+  if (e.key === "ArrowDown") {
+    const first = list.querySelector(".item");
+    if (first) { e.preventDefault(); first.focus(); }
+  } else if (e.key === "Enter") {
+    const first = list.querySelector(".item");
+    if (first) { e.preventDefault(); first.click(); }
+  }
+});
+list.addEventListener("keydown", function(e){
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  const items = Array.from(list.querySelectorAll(".item"));
+  const idx = items.indexOf(document.activeElement);
+  if (idx < 0) return;
+  e.preventDefault();
+  const next = items[idx + (e.key === "ArrowDown" ? 1 : -1)];
+  if (next) next.focus();
+});
+
+/* ---------- 状态 / 链接 / 图层 ---------- */
+let saveTimer = null;
+
+function selectRegion(id){
+  const r = REGION_BY_ID.get(id);
+  if (!r) return;
+  current = id;
+  render();
+  show(r);
+  markIndex();
+  scheduleSave();
+  syncURL(true);
+  const item = list.querySelector('.item[data-id="' + id + '"]');
+  if (item) item.scrollIntoView({block: "nearest"});
+}
+
+function buildYearMarks(){
+  if (!yearmarks) return;
+  const short = ["300", "1", "35", "100", "160"];
+  yearmarks.innerHTML = YEARS.map(function(y, i){
+    return '<button type="button" class="yearmark" data-y="' + i + '" title="' + escHTML(y) +
+      '" aria-label="跳到 ' + escHTML(y) + '" aria-pressed="false">' + short[i] + '</button>';
+  }).join("");
+  yearmarks.querySelectorAll(".yearmark").forEach(function(b){
+    b.onclick = function(){ yearInput.value = b.dataset.y; updateYear(); syncURL(true); };
+  });
+}
+
+function readURLState(){
+  try {
+    const raw = location.hash.replace(/^#/, "");
+    if (!raw) return null;
+    const p = new URLSearchParams(raw);
+    if (!p.has("y") && !p.has("r") && !p.has("k") && !p.has("b")) return null;
+    const st = {};
+    if (p.has("y")) st.year = +p.get("y");
+    if (p.has("r")) st.region = p.get("r");
+    if (p.has("k")) st.kind = p.get("k");
+    if (p.has("b")) st.biz = p.get("b");
+    return st;
+  } catch (e) { return null; }
+}
+
+function readStored(){
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); }
+  catch (e) { return null; }
+}
+
+function applyState(st){
+  if (!st) return;
+  if (st.year != null) yearInput.value = String(Math.max(0, Math.min(4, +st.year)));
+  if (st.kind) filterKind = st.kind;
+  if (st.biz) filterBiz = st.biz;
+  if (st.region && REGION_BY_ID.has(st.region)) current = st.region;
+  if (st.view && typeof st.view.k === "number") {
+    k = st.view.k; tx = st.view.tx || 0; ty = st.view.ty || 0;
+  }
+}
+
+function syncURL(push){
+  const p = new URLSearchParams();
+  p.set("y", String(yearInput.value));
+  if (current) p.set("r", current);
+  if (filterKind !== "全部") p.set("k", filterKind);
+  if (filterBiz !== "全部") p.set("b", filterBiz);
+  const hash = "#" + p.toString();
+  if (location.hash === hash) return;
+  try {
+    if (push && history.pushState) history.pushState(null, "", hash);
+    else if (history.replaceState) history.replaceState(null, "", hash);
+  } catch (e) {}
+}
+
+function saveState(){
+  const st = {
+    year: +yearInput.value, region: current, kind: filterKind, biz: filterBiz,
+    view: {k: k, tx: tx, ty: ty}
+  };
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+  syncURL(false);
+}
+
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveState, 180);
+}
+
+function restoreFromURL(){
+  const st = readURLState();
+  if (!st) return;
+  applyState(st);
+  buildIndex();
+  render();
+  if (current && REGION_BY_ID.has(current)) show(REGION_BY_ID.get(current));
+  else emptyPanel();
+}
+
+/* ---------- 档案 ---------- */
+let tab = "sum";
+
+function show(r){
+  tab = "sum";
+  paint(r);
+}
+
+function paint(r){
+  const d = r.d2 || {};
+  let flag = "";
+  if (r.flag && FLAGS[r.flag]) {
+    flag = '<div class="flag"><span class="flagbox">' + FLAGS[r.flag] + '</span>' + (FLAG_NAMES[r.flag]||"") + '</div>';
+  }
+
+  const tabs = '<div class="tabs">'
+    + '<button data-t="sum" class="' + (tab==="sum"?"on":"") + '">概况</button>'
+    + '<button data-t="geo" class="' + (tab==="geo"?"on":"") + '">地理与社会</button>'
+    + '<button data-t="org" class="' + (tab==="org"?"on":"") + '">地点与组织</button>'
+    + '</div>';
+
+  let body = "";
+  if (tab === "sum") {
+    body = '<p class="one">' + r.one + '</p>'
+      + (r.payer ? '<div class="payer"><b>谁在付钱</b><p>' + r.payer + '</p></div>' : '')
+      + (r.doubt ? '<div class="doubt"><b>存疑</b><p>' + r.doubt + '</p></div>' : '');
+  } else if (tab === "geo") {
+    body = '<div class="sec"><b>地理</b><p>' + (d.geo||"—") + '</p></div>'
+         + '<div class="sec"><b>社会</b><p>' + (d.soc||"—") + '</p></div>';
+  } else {
+    body = '<div class="sec"><b>地点</b><p>' + (d.place||"—") + '</p></div>'
+         + '<div class="sec"><b>组织</b><p>' + (d.org||"—") + '</p></div>'
+         + '<div class="sec"><b>人物</b><p>' + (d.people||"—") + '</p></div>'
+         + '<div class="sec"><b>延伸阅读</b><p>' + (d.further||"—") + '</p></div>';
+  }
+
+  const mapBtn = (r.kind === "国家" && HOTSPOTS[r.id]) ? '<button class="mapbtn" id="openCountryBtn">国家地图 · 放大</button>' : '';
+  panel.innerHTML = '<span class="kind">' + r.kind + '</span>'
+    + '<div class="accentbar" style="background:' + flagColor(r) + '"></div>'
+    + '<h2>' + r.name + '</h2>' + flag + mapBtn + tabs + body
+    + '<div class="hint">地图为设定图；点选地块或左侧索引查看档案。<br>底部年份滑杆保留纪年对照。</div>';
+
+  panel.querySelectorAll(".tabs button").forEach(b => {
+    b.onclick = () => { tab = b.dataset.t; paint(r); };
+  });
+  const ocb = document.getElementById("openCountryBtn");
+  if (ocb) ocb.onclick = () => openCountry(r);
+}
+
+function emptyPanel(){
+  panel.innerHTML = '<div class="empty">'
+    + '<b>选一块地。</b><br><br>'
+    + '左边是索引，中间是玛门。<br>'
+    + '点任意地块，这里会展开它的档案：<br>'
+    + '地理、社会、谁在替这种活法付钱，以及一句我们还没想明白的话。'
+    + '</div>';
+}
+
+/* ---------- 弹窗 ---------- */
+const sheet = document.getElementById("sheet");
+const modal = document.getElementById("modal");
+let lastFocus = null;
+function closeSheet(){
+  if (!modal.classList.contains("on")) return;
+  modal.classList.remove("on");
+  modal.setAttribute("aria-hidden", "true");
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+}
+function openSheet(html, wide){
+  lastFocus = document.activeElement;
+  sheet.className = "sheet" + (wide ? " wide" : "");
+  sheet.innerHTML = html + '<button class="close" type="button" id="sheetClose">关闭</button>';
+  const closeBtn = document.getElementById("sheetClose");
+  if (closeBtn) closeBtn.onclick = closeSheet;
+  modal.classList.add("on");
+  modal.setAttribute("aria-hidden", "false");
+  setTimeout(function(){ if (closeBtn) closeBtn.focus(); else sheet.focus(); }, 0);
+}
+
+function bboxOfPath(d){
+  var nums = (d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+  for (var i = 0; i + 1 < nums.length; i += 2) {
+    var x = nums[i], y = nums[i+1];
+    if (x < minX) minX = x; if (x > maxX) maxX = x;
+    if (y < minY) minY = y; if (y > maxY) maxY = y;
+  }
+  return [minX, minY, maxX, maxY];
+}
+
+function openCountry(r){
+  const y = +yearInput.value;
+  const bd = BOUNDS[r.id];
+  const bb = bd ? bboxOfPath(bd) : [0, 0, MAP_W, MAP_H];
+  const pad = bd ? 40 : 0;
+  const vx = (bb[0] - pad).toFixed(1), vy = (bb[1] - pad).toFixed(1);
+  const vw = (bb[2] - bb[0] + pad * 2).toFixed(1), vh = (bb[3] - bb[1] + pad * 2).toFixed(1);
+  const lv = rainAt(r, y);
+  const fc = flagColor(r);
+  const fl = (r.flag && FLAGS[r.flag]) ? '<span class="flagbox">' + FLAGS[r.flag] + '</span>' : '';
+  let bars = '';
+  for (var i = 0; i < 5; i++) {
+    var v = rainAt(r, i);
+    bars += '<div class="rainbar" title="' + YEARS[i] + ' · ' + LVL[v] + '">'
+      + '<i style="height:' + (16 + v * 14) + 'px;background:' + RAIN[v] + '"></i>'
+      + '<span>' + ['300','1','35','100','160'][i] + '</span></div>';
+  }
+  const html = '<h3>' + r.name + '</h3><div class="en">' + r.kind + ' · ' + (r.biz || '') + ' · ' + YEARS[y] + '</div>'
+    + '<div class="ctrygrid">'
+    + '<div class="ctrymap"><svg viewBox="' + vx + ' ' + vy + ' ' + vw + ' ' + vh + '" preserveAspectRatio="xMidYMid meet">'
+    + '<image href="' + MAP_IMAGE + '" x="0" y="0" width="' + MAP_W + '" height="' + MAP_H + '"/>'
+    + (bd ? '<path d="' + bd + '" fill="none" stroke="' + fc + '" stroke-width="2" stroke-linejoin="round" opacity=".85"/>' : '')
+    + '</svg><div class="ctrycap">' + r.name + ' · ' + YEARS[y] + '</div></div>'
+    + '<div class="ctrymeta">'
+    + '<div class="ctryfl">' + fl + '<span>' + (FLAG_NAMES[r.flag] || '—') + '</span></div>'
+    + '<p class="one">' + r.one + '</p>'
+    + '<div class="seclabel">雨量历史 RAINFALL</div><div class="rainbars">' + bars + '</div>'
+    + '<p class="ctryhint">颜色即雨量。拖动底栏年份后再打开，看这个国家五个年代的雨。</p>'
+    + '</div></div>';
+  openSheet(html, true);
+}
+
+const WORLD = '<h3>世 界</h3><div class="en">WORLD / PRIMER</div>'
+ + '<p><b>玛门</b>：一片古老的大地，仁慈也狡诈。它孕育了繁多的生命，也连着一个庞大的亚空间。'
+ + '先辈文明的污染越积越多，亚空间本该吸收它们——但亚空间是有限的。</p>'
+ + '<p>星历 300 年，<b>抑雨</b>爆发。它把绝大部分生物转化为智慧或极具危险性的<b>神罚</b>，前文明几乎灭绝。'
+ + '污染减轻之后，雨才逐渐淡去。新文明由此定型，幸存的智慧生命组成了多个国家。</p>'
+ + '<p><b>星历</b>：前文明发现，每当天空中最亮的几颗星连成一线，所有超能力者都会失去力量。'
+ + '于是他们把那一刻定为一年的末尾。365 天，24 小时，星历由此诞生。</p>'
+ + '<p>诺亚元年（星历 301／公元 1993）是抑雨降临的次年：北京维和会议召开，七罪成立。'
+ + '此后的年份以「诺亚」纪年——这个名字取自方舟，是七罪写给自己的创世神话。</p>'
+ + '<p><b>三条公理</b>：抑雨是判决，不是天气；神话是失真的档案；力量必须付账。</p>';
+
+const ABOUT = '<h3>说 明</h3><div class="en">ABOUT / COLOPHON</div>'
+ + '<p>这是一个非官方的中文互动地理档案，为《降罚》世界观整理。'
+ + '地图为手绘设定图，按原图展示，不按经纬度，只按关系——谁挨着谁、谁挡在谁前面。</p>'
+ + '<p><b>版本</b>：第十八版 · 17 个区域 · 使用设定地图原图 · 数据来源《世界版图设定》</p>'
+ + '<p><b>怎么读</b>：左边索引，中间地图，右边档案。滚轮缩放，拖动平移，'
+ + '点击地块展开。搜索框可以搜国家名、城市名和档案里的关键词。</p>'
+ + '<p><b>颜色就是雨</b>：底部滑杆从星历 300 走到诺亚 160，'
+ + '地块的颜色是该年在「档位」上的位置。你会看到雨一步一步爬上玛门。</p>'
+ + '<p><b>关于准确性</b>：所有条目依据设定文档，存疑处单独标出，不假装确定。'
+ + '国家边界是示意，不是条约。</p>';
+
+document.getElementById("tab-about").onclick = () => openSheet(ABOUT);
+document.getElementById("tab-world").onclick = () => openSheet(WORLD);
+modal.addEventListener("click", e => { if (e.target === modal) closeSheet(); });
+modal.addEventListener("keydown", function(e){
+  if (e.key !== "Tab") return;
+  const focusables = Array.from(sheet.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+    .filter(function(el){ return !el.disabled && el.offsetParent !== null; });
+  if (!focusables.length) { e.preventDefault(); sheet.focus(); return; }
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+window.addEventListener("keydown", function(e){
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
+  if (e.key === "Escape") {
+    if (modal.classList.contains("on")) { closeSheet(); }
+    else if (search.value) { search.value = ""; query = ""; search.focus(); buildIndex(); render(); }
+  } else if (e.key === "/" && !typing && !modal.classList.contains("on")) {
+    e.preventDefault(); search.focus();
+  } else if (!typing && !modal.classList.contains("on")) {
+    if (e.key === "+" || e.key === "=") { zoomAt(1.15, MAP_W / 2, MAP_H / 2); scheduleSave(); }
+    else if (e.key === "-") { zoomAt(1/1.15, MAP_W / 2, MAP_H / 2); scheduleSave(); }
+    else if (e.key === "0") { k = 1; tx = 0; ty = 0; applyCam(); scheduleSave(); }
+  }
+});
+
+let yearRaf = 0;
+yearInput.addEventListener("input", function(){
+  if (yearRaf) return;
+  yearRaf = requestAnimationFrame(function(){ yearRaf = 0; updateYear(); });
+});
+yearInput.addEventListener("change", function(){ updateYear(); syncURL(true); });
+
+document.getElementById("printBtn").onclick = function(){ window.print(); };
+document.getElementById("exportBtn").onclick = function(){
+  try {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute("width", String(MAP_W));
+    clone.setAttribute("height", String(MAP_H));
+    const st = document.createElementNS(NS, "style");
+    st.textContent = document.querySelector("style").textContent;
+    clone.insertBefore(st, clone.firstChild);
+    const src = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    const blob = new Blob([src], {type: "image/svg+xml"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "mamen_atlas_" + yearInput.value + ".svg";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    showToast("已导出当前视图 SVG");
+  } catch (e) { showToast("导出失败：" + e.message); }
+};
+document.getElementById("copyLink").onclick = function(){
+  const url = location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function(){ showToast("已复制当前视图链接"); },
+      function(){ window.prompt("复制当前视图链接：", url); });
+  } else { window.prompt("复制当前视图链接：", url); }
+};
+
+window.addEventListener("popstate", restoreFromURL);
+window.addEventListener("hashchange", restoreFromURL);
+document.addEventListener("visibilitychange", function(){ document.body.classList.toggle("paused", document.hidden); });
+if ("IntersectionObserver" in window) {
+  const stage = document.getElementById("stage");
+  const io = new IntersectionObserver(function(entries){
+    stage.classList.toggle("paused", !entries[0].isIntersecting);
+  }, {threshold: 0.01});
+  io.observe(stage);
+}
+
+const initial = readURLState() || readStored();
+if (initial) applyState(initial);
+buildYearMarks();
+buildIndex();
+render();
+if (current && REGION_BY_ID.has(current)) show(REGION_BY_ID.get(current));
+else emptyPanel();
+</script>
+</body>
+</html>
